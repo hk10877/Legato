@@ -27,18 +27,61 @@
         <!--Search-->
         <scene sceneID="Sea-009-aes">
             <objects>
-                <viewController id="Sea-VC-001" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="Sea-006-aes">
+                <tableViewController id="Sea-VC-001" customClass="SearchViewController" customModule="Legato" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" id="Sea-006-aes">
                         <rect key="frame" x="0.0" y="0.0" width="440" height="956"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <viewLayoutGuide key="safeArea" id="Sea-007-aes"/>
                         <color key="backgroundColor" name="LegatoCream"/>
-                    </view>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="AlbumResultCell" id="Sea-011-aes">
+                                <rect key="frame" x="20" y="55.333332061767578" width="400" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Sea-011-aes" id="Sea-012-aes">
+                                    <rect key="frame" x="0.0" y="0.0" width="369.66666666666669" height="44"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <segue destination="Sea-Ref-001" kind="show" identifier="showAlbum" id="Sea-013-aes"/>
+                                </connections>
+                            </tableViewCell>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="SongResultCell" id="Sea-014-aes">
+                                <rect key="frame" x="20" y="99.333332061767578" width="400" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Sea-014-aes" id="Sea-015-aes">
+                                    <rect key="frame" x="0.0" y="0.0" width="369.66666666666669" height="44"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <segue destination="Sea-Ref-002" kind="show" identifier="showNowPlaying" id="Sea-016-aes"/>
+                                </connections>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="Sea-VC-001" id="Sea-017-aes"/>
+                            <outlet property="delegate" destination="Sea-VC-001" id="Sea-018-aes"/>
+                        </connections>
+                    </tableView>
                     <navigationItem key="navigationItem" title="Search" id="Sea-008-aes"/>
-                </viewController>
+                </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Sea-010-aes" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="146" y="0.0"/>
+        </scene>
+        <!--Album-->
+        <scene sceneID="Sea-019-aes">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Album" referencedIdentifier="AlbumViewController" id="Sea-Ref-001" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Sea-020-aes" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="700" y="-150"/>
+        </scene>
+        <!--Now Playing-->
+        <scene sceneID="Sea-021-aes">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Album" referencedIdentifier="NowPlayingViewController" id="Sea-Ref-002" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Sea-022-aes" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="700" y="150"/>
         </scene>
     </scenes>
     <resources>
