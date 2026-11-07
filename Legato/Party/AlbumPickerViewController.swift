@@ -1,0 +1,126 @@
+//
+//  AlbumPickerViewController.swift
+//  Legato
+//
+//  Created by Kumari, Harshita on 11/6/26.
+//
+
+import UIKit
+
+final class AlbumPickerViewController: UITableViewController, UISearchBarDelegate {
+    var onPick: ((AlbumResult, [PartyTrack]) -> Void)?
+
+    private let searchController = UISearchController(searchResultsController: nil)
+    private var albums: [AlbumResult] = []
+    private var searchTask: Task<Void, Never>?
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        title = "Choose a Release"
+        navigationItem.largeTitleDisplayMode = .never
+        tableView.backgroundColor = PartyStyle.cream
+        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "AlbumCell")
+
+        searchController.searchBar.placeholder = "Search an artist or album"
+        searchController.searchBar.delegate = self
+        searchController.obscuresBackgroundDuringPresentation = false
+        navigationItem.searchController = searchController
+        navigationItem.hidesSearchBarWhenScrolling = false
+
+        showMessage("Search for an artist to see their new albums.\nParties are only for releases from the last \(PartyConfig.releaseWindowDays) days or upcoming drops.")
+    }
+
+    func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
+        let term = searchBar.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !term.isEmpty else { return }
+        searchBar.resignFirstResponder()
+        searchTask?.cancel()
+        albums = []
+        tableView.reloadData()
+        showMessage("Searching…")
+
+        searchTask = Task { [weak self] in
+            do {
+                let results = try await AlbumSearchService.searchAlbums(term: term)
+                guard let self, !Task.isCancelled else { return }
+                self.albums = results.filter { $0.isRecentRelease }
+                self.tableView.reloadData()
+                self.showMessage(self.albums.isEmpty ? "No new releases found for “\(term)”." : nil)
+            } catch {
+                self?.showMessage("Search failed. Check your connection and try again.")
+            }
+        }
+    }
+
+    private func showMessage(_ text: String?) {
+        guard let text else {
+            tableView.backgroundView = nil
+            return
+        }
+        let label = UILabel()
+        label.text = text
+        label.numberOfLines = 0
+        label.textAlignment = .center
+        label.textColor = PartyStyle.muted
+        label.font = .preferredFont(forTextStyle: .body)
+        tableView.backgroundView = label
+    }
+
+    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        albums.count
+    }
+
+    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "AlbumCell", for: indexPath)
+        let album = albums[indexPath.row]
+        let date = album.releaseDate.formatted(date: .abbreviated, time: .omitted)
+
+        var content = cell.defaultContentConfiguration()
+        content.text = album.title
+        content.secondaryText = "\(album.artist) · " + (album.releaseDate > Date() ? "Out \(date)" : "Released \(date)")
+        content.secondaryTextProperties.color = PartyStyle.muted
+        content.image = UIImage(systemName: "music.note")
+        content.imageProperties.maximumSize = CGSize(width: 48, height: 48)
+        content.imageProperties.reservedLayoutSize = CGSize(width: 48, height: 48)
+        content.imageProperties.cornerRadius = 6
+        cell.contentConfiguration = content
+        cell.backgroundColor = PartyStyle.surface
+
+        if let url = album.artworkURL {
+            Task { [weak cell] in
+                guard let image = await ImageLoader.shared.image(for: url),
+                      let cell,
+                      var updated = cell.contentConfiguration as? UIListContentConfiguration,
+                      updated.text == album.title else { return }
+                updated.image = image
+                cell.contentConfiguration = updated
+            }
+        }
+        return cell
+    }
+
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        let album = albums[indexPath.row]
+        tableView.isUserInteractionEnabled = false
+
+        Task { [weak self] in
+            do {
+                let tracks = try await AlbumSearchService.fetchTracks(collectionID: album.collectionID)
+                guard let self else { return }
+                self.tableView.isUserInteractionEnabled = true
+                guard !tracks.isEmpty else {
+                    self.showPartyAlert(title: "No previews yet",
+                                        message: "Apple hasn't published song previews for this release yet. Try another album.")
+                    return
+                }
+                self.onPick?(album, tracks)
+                self.searchController.isActive = false
+                self.navigationController?.popViewController(animated: true)
+            } catch {
+                self?.tableView.isUserInteractionEnabled = true
+                self?.showPartyAlert(title: "Couldn't load songs", message: error.localizedDescription)
+            }
+        }
+    }
+}
