@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		61859586309FFD23008E01C0 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 61859585309FFD23008E01C0 /* FirebaseFirestore */; };
 		61E4C894308820860035BC35 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 61E4C893308820860035BC35 /* FirebaseAuth */; };
 /* End PBXBuildFile section */
 
@@ -41,16 +42,25 @@
 			buildActionMask = 2147483647;
 			files = (
 				61E4C894308820860035BC35 /* FirebaseAuth in Frameworks */,
+				61859586309FFD23008E01C0 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		61859584309FFD23008E01C0 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		7A5AD34C30818435005C9C1E = {
 			isa = PBXGroup;
 			children = (
 				7A5AD35730818435005C9C1E /* Legato */,
+				61859584309FFD23008E01C0 /* Frameworks */,
 				7A5AD35630818435005C9C1E /* Products */,
 			);
 			sourceTree = "<group>";
@@ -84,6 +94,7 @@
 			name = Legato;
 			packageProductDependencies = (
 				61E4C893308820860035BC35 /* FirebaseAuth */,
+				61859585309FFD23008E01C0 /* FirebaseFirestore */,
 			);
 			productName = Legato;
 			productReference = 7A5AD35530818435005C9C1E /* Legato.app */;
@@ -367,6 +378,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		61859585309FFD23008E01C0 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 61E4C892308820860035BC35 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
 		61E4C893308820860035BC35 /* FirebaseAuth */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 61E4C892308820860035BC35 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;

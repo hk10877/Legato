@@ -19,7 +19,8 @@ class NowPlayingViewController: UIViewController {
     @IBOutlet weak var playPauseButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
     @IBOutlet weak var forwardButton: UIButton!
-
+    @IBOutlet weak var ratingView: StarRatingView!
+    
     // Set by the page that opens this one
     var songID: Int?
     var albumID: Int?
@@ -27,6 +28,7 @@ class NowPlayingViewController: UIViewController {
     var currentIndex = 0
     var player: AVPlayer?
     var timer: Timer?
+    var savedRating = 0
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -47,6 +49,9 @@ class NowPlayingViewController: UIViewController {
         playPauseButton.isEnabled = false
         backButton.isEnabled = false
         forwardButton.isEnabled = false
+        ratingView.onFinish = { [weak self] newValue in
+            self?.saveCurrentRating(newValue)
+        }
         guard let songID = songID, let albumID = albumID else {
             titleLabel.text = "Couldn't load this song."
             return
@@ -101,6 +106,19 @@ class NowPlayingViewController: UIViewController {
             self.coverImageView.image = image
             self.coverImageView.contentMode = .scaleAspectFill
         }
+        // clears the stars, then loads this song's saved rating
+        ratingView.value = 0
+        savedRating = 0
+        ratingView.isEnabled = false
+        RatingService.fetchMyRating(songId: song.id) { rating, failed in
+            // skips the answer if the user already moved to another song
+            guard self.currentIndex == index else {
+                return
+            }
+            self.savedRating = rating ?? 0
+            self.ratingView.value = rating ?? 0
+            self.ratingView.isEnabled = !failed
+        }
         guard let previewURL = song.previewURL else {
             currentTimeLabel.text = "No preview available"
             playPauseButton.isEnabled = false
@@ -121,6 +139,32 @@ class NowPlayingViewController: UIViewController {
         playPauseButton.isEnabled = true
         timeSlider.isEnabled = true
         updatePlayIcon(isPlaying: true)
+    }
+    
+    // Saves the rating for the song on screen, and goes back to the old one if the save fails
+    func saveCurrentRating(_ newValue: Int?) {
+        guard songs.indices.contains(currentIndex) else {
+            return
+        }
+        let index = currentIndex
+        ratingView.isEnabled = false
+        RatingService.saveRating(song: songs[index], value: newValue) { success in
+            // skips the answer if the user already moved to another song
+            guard self.currentIndex == index else {
+                return
+            }
+            if success {
+                self.savedRating = newValue ?? 0
+            } else {
+                self.ratingView.value = self.savedRating
+                let alert = UIAlertController(title: "Couldn't save your rating",
+                                              message: "Check your connection and try again.",
+                                              preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "OK", style: .default))
+                self.present(alert, animated: true)
+            }
+            self.ratingView.isEnabled = true
+        }
     }
 
     // Stops the current preview and its timer so two songs never play at once

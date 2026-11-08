@@ -66,10 +66,10 @@
                         </view>
                         <prototypes>
                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="TrackCell" id="Alb-016-bla">
-                                <rect key="frame" x="20" y="325.33333206176758" width="353" height="44"/>
+                                <rect key="frame" x="20" y="325.33333206176758" width="353" height="55"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Alb-016-bla" id="Alb-017-bla">
-                                    <rect key="frame" x="0.0" y="0.0" width="322.66666666666669" height="44"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="322.66666666666669" height="55"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                 </tableViewCellContentView>
                                 <connections>
@@ -92,9 +92,9 @@
                     </navigationItem>
                     <connections>
                         <outlet property="coverImageView" destination="Alb-001-bla" id="Alb-202-bla"/>
-                        <outlet property="titleLabel" destination="Alb-004-bla" id="Alb-203-bla"/>
-                        <outlet property="subtitleLabel" destination="Alb-005-bla" id="Alb-204-bla"/>
                         <outlet property="ratingLabel" destination="Alb-006-bla" id="Alb-205-bla"/>
+                        <outlet property="subtitleLabel" destination="Alb-005-bla" id="Alb-204-bla"/>
+                        <outlet property="titleLabel" destination="Alb-004-bla" id="Alb-203-bla"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Alb-195-bla" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -125,7 +125,7 @@
                                 </userDefinedRuntimeAttributes>
                             </imageView>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-104-bla">
-                                <rect key="frame" x="24" y="355" width="345" height="252"/>
+                                <rect key="frame" x="24" y="355" width="345" height="269.66666666666674"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-082-bla">
                                         <rect key="frame" x="0.0" y="0.0" width="345" height="46.333333333333336"/>
@@ -230,10 +230,10 @@
                                         </subviews>
                                     </stackView>
                                     <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-103-bla">
-                                        <rect key="frame" x="0.0" y="206" width="345" height="46"/>
+                                        <rect key="frame" x="0.0" y="206" width="345" height="63.666666666666686"/>
                                         <subviews>
                                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-098-bla">
-                                                <rect key="frame" x="0.0" y="0.0" width="165.66666666666666" height="46"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="345" height="63.666666666666664"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Your rating" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-091-bla">
                                                         <rect key="frame" x="0.0" y="0.0" width="66.333333333333329" height="15.666666666666666"/>
@@ -241,51 +241,16 @@
                                                         <color key="textColor" name="LegatoMuted"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
-                                                    <stackView opaque="NO" contentMode="scaleToFill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-097-bla">
-                                                        <rect key="frame" x="0.0" y="19.666666666666629" width="165.66666666666666" height="26.333333333333332"/>
-                                                        <subviews>
-                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-092-bla">
-                                                                <rect key="frame" x="0.0" y="0.0" width="28.333333333333332" height="26.333333333333332"/>
-                                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                                                <color key="tintColor" name="LegatoBlue"/>
-                                                                <state key="normal" image="star.fill" catalog="system">
-                                                                    <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="22"/>
-                                                                </state>
-                                                            </button>
-                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-093-bla">
-                                                                <rect key="frame" x="34.333333333333336" y="0.0" width="28.333333333333332" height="26.333333333333332"/>
-                                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                                                <color key="tintColor" name="LegatoBlue"/>
-                                                                <state key="normal" image="star.fill" catalog="system">
-                                                                    <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="22"/>
-                                                                </state>
-                                                            </button>
-                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-094-bla">
-                                                                <rect key="frame" x="68.666666666666671" y="0.0" width="28.333333333333332" height="26.333333333333332"/>
-                                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                                                <color key="tintColor" name="LegatoBlue"/>
-                                                                <state key="normal" image="star.fill" catalog="system">
-                                                                    <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="22"/>
-                                                                </state>
-                                                            </button>
-                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-095-bla">
-                                                                <rect key="frame" x="103" y="0.0" width="28.333333333333332" height="26.333333333333332"/>
-                                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                                                <color key="tintColor" name="LegatoBlue"/>
-                                                                <state key="normal" image="star.fill" catalog="system">
-                                                                    <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="22"/>
-                                                                </state>
-                                                            </button>
-                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-096-bla">
-                                                                <rect key="frame" x="137.33333333333334" y="0.0" width="28.333333333333332" height="26.333333333333332"/>
-                                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                                                <color key="tintColor" name="LegatoBlue"/>
-                                                                <state key="normal" image="star" catalog="system">
-                                                                    <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="22"/>
-                                                                </state>
-                                                            </button>
-                                                        </subviews>
-                                                    </stackView>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DOB-3Z-sTy" customClass="StarRatingView" customModule="Legato" customModuleProvider="target">
+                                                        <rect key="frame" x="0.0" y="19.666666666666629" width="220" height="44"/>
+                                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="220" id="6Rb-iQ-u8A"/>
+                                                            <constraint firstAttribute="height" constant="44" id="Uey-AV-Kkv"/>
+                                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="aw7-oc-J4u"/>
+                                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="220" id="zg5-5D-iD4"/>
+                                                        </constraints>
+                                                    </view>
                                                 </subviews>
                                             </stackView>
                                         </subviews>
@@ -305,17 +270,18 @@
                     </view>
                     <navigationItem key="navigationItem" title="Now Playing" largeTitleDisplayMode="never" id="Alb-110-bla"/>
                     <connections>
-                        <outlet property="coverImageView" destination="Alb-073-bla" id="Alb-209-bla"/>
-                        <outlet property="titleLabel" destination="Alb-076-bla" id="Alb-210-bla"/>
-                        <outlet property="subtitleLabel" destination="Alb-077-bla" id="Alb-211-bla"/>
-                        <outlet property="albumStarsLabel" destination="Alb-079-bla" id="Alb-212-bla"/>
                         <outlet property="albumAvgLabel" destination="Alb-080-bla" id="Alb-213-bla"/>
-                        <outlet property="timeSlider" destination="Alb-083-bla" id="Alb-214-bla"/>
-                        <outlet property="currentTimeLabel" destination="Alb-084-bla" id="Alb-215-bla"/>
-                        <outlet property="totalTimeLabel" destination="Alb-085-bla" id="Alb-216-bla"/>
-                        <outlet property="playPauseButton" destination="Alb-088-bla" id="Alb-217-bla"/>
+                        <outlet property="albumStarsLabel" destination="Alb-079-bla" id="Alb-212-bla"/>
                         <outlet property="backButton" destination="Alb-087-bla" id="Alb-218-bla"/>
+                        <outlet property="coverImageView" destination="Alb-073-bla" id="Alb-209-bla"/>
+                        <outlet property="currentTimeLabel" destination="Alb-084-bla" id="Alb-215-bla"/>
                         <outlet property="forwardButton" destination="Alb-089-bla" id="Alb-219-bla"/>
+                        <outlet property="playPauseButton" destination="Alb-088-bla" id="Alb-217-bla"/>
+                        <outlet property="ratingView" destination="DOB-3Z-sTy" id="TED-cg-phb"/>
+                        <outlet property="subtitleLabel" destination="Alb-077-bla" id="Alb-211-bla"/>
+                        <outlet property="timeSlider" destination="Alb-083-bla" id="Alb-214-bla"/>
+                        <outlet property="titleLabel" destination="Alb-076-bla" id="Alb-210-bla"/>
+                        <outlet property="totalTimeLabel" destination="Alb-085-bla" id="Alb-216-bla"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Alb-197-bla" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -327,7 +293,7 @@
             <objects>
                 <tableViewController storyboardIdentifier="CommentsViewController" id="Com-VC-001" customClass="CommentsViewController" customModule="Legato" customModuleProvider="target" sceneMemberID="viewController">
                     <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" id="Alb-188-bla">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="783"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="793"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" name="LegatoCream"/>
                         <view key="tableHeaderView" contentMode="scaleToFill" id="Alb-122-bla">
@@ -353,16 +319,16 @@
                                             </userDefinedRuntimeAttributes>
                                         </imageView>
                                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="3" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-117-bla">
-                                            <rect key="frame" x="60" y="1" width="237" height="46.333333333333336"/>
+                                            <rect key="frame" x="60" y="4.3333333333333321" width="293" height="39.333333333333343"/>
                                             <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" ambiguous="YES" text="Kill Bill" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-114-bla">
-                                                    <rect key="frame" x="0.0" y="0.0" width="237" height="19.333333333333332"/>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Kill Bill" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-114-bla">
+                                                    <rect key="frame" x="0.0" y="0.0" width="293" height="19.333333333333332"/>
                                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
                                                     <color key="textColor" name="LegatoInk"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" ambiguous="YES" text="SZA" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-115-bla">
-                                                    <rect key="frame" x="0.0" y="22.333333333333336" width="237" height="17"/>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="SZA" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-115-bla">
+                                                    <rect key="frame" x="0.0" y="22.333333333333332" width="293" height="16.999999999999996"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                     <color key="textColor" name="LegatoMuted"/>
                                                     <nil key="highlightedColor"/>
@@ -382,14 +348,14 @@
                             <tableViewSection headerTitle="Comments" id="Alb-189-bla">
                                 <cells>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" id="Alb-226-bla">
-                                        <rect key="frame" x="20" y="135.33333206176758" width="353" height="52"/>
+                                        <rect key="frame" x="20" y="135.33333206176758" width="353" height="57"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Alb-226-bla" id="Alb-227-bla">
-                                            <rect key="frame" x="0.0" y="0.0" width="353" height="52"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="353" height="57"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="No comments yet. Be the first!" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Alb-228-bla">
-                                                    <rect key="frame" x="16" y="15" width="321" height="22"/>
+                                                    <rect key="frame" x="16" y="19" width="321" height="19"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                                     <color key="textColor" name="LegatoMuted"/>
                                                     <nil key="highlightedColor"/>
@@ -408,7 +374,7 @@
                             <tableViewSection id="Alb-190-bla">
                                 <cells>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" id="Alb-182-bla">
-                                        <rect key="frame" x="20" y="528.33333778381348" width="353" height="75"/>
+                                        <rect key="frame" x="20" y="228.33333015441895" width="353" height="75"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Alb-182-bla" id="Alb-183-bla">
                                             <rect key="frame" x="0.0" y="0.0" width="353" height="75"/>
@@ -461,10 +427,10 @@
                     </tableView>
                     <navigationItem key="navigationItem" title="Comments" largeTitleDisplayMode="never" id="Alb-193-bla"/>
                     <connections>
-                        <outlet property="coverImageView" destination="Alb-111-bla" id="Alb-221-bla"/>
-                        <outlet property="titleLabel" destination="Alb-114-bla" id="Alb-222-bla"/>
-                        <outlet property="subtitleLabel" destination="Alb-115-bla" id="Alb-223-bla"/>
                         <outlet property="commentTextField" destination="Alb-176-bla" id="Alb-224-bla"/>
+                        <outlet property="coverImageView" destination="Alb-111-bla" id="Alb-221-bla"/>
+                        <outlet property="subtitleLabel" destination="Alb-115-bla" id="Alb-223-bla"/>
+                        <outlet property="titleLabel" destination="Alb-114-bla" id="Alb-222-bla"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Alb-199-bla" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -472,9 +438,6 @@
             <point key="canvasLocation" x="1231" y="0.0"/>
         </scene>
     </scenes>
-    <inferredMetricsTieBreakers>
-        <segue reference="Alb-015-bla"/>
-    </inferredMetricsTieBreakers>
     <resources>
         <image name="backward.fill" catalog="system" width="128" height="76"/>
         <image name="bubble.left.and.bubble.right.fill" catalog="system" width="128" height="102"/>
@@ -482,8 +445,6 @@
         <image name="music.note" catalog="system" width="96" height="128"/>
         <image name="paperplane.fill" catalog="system" width="128" height="119"/>
         <image name="pause.circle.fill" catalog="system" width="128" height="123"/>
-        <image name="star" catalog="system" width="128" height="116"/>
-        <image name="star.fill" catalog="system" width="128" height="116"/>
         <namedColor name="LegatoBlue">
             <color red="0.16470588235294117" green="0.38823529411764707" blue="0.7686274509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
