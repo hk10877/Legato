@@ -122,6 +122,9 @@ class BuddySwipeViewController: UIViewController {
             } else {
                 UIView.animate(withDuration: 0.2) { self.card.transform = .identity }
             }
+        case .cancelled, .failed:
+            // iOS stopped the drag (for example a call came in), so put the card back
+            UIView.animate(withDuration: 0.2) { self.card.transform = .identity }
         default:
             break
         }

@@ -12,11 +12,16 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
     let introView = UIStackView()
     let radiusPicker = UISegmentedControl(items: ["10 mi", "25 mi", "50 mi", "100 mi"])
     let radiusOptions = [10, 25, 50, 100]
-    var here: CLLocation? = CLLocation(latitude: 30.2672, longitude: -97.7431)
+    var here: CLLocation?
+    // Austin, used only if the real location can't be found
+    let fallbackLocation = CLLocation(latitude: 30.2672, longitude: -97.7431)
 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = UIColor(named: "LegatoCream")
+        // No title, so the map fills the whole screen
+        navigationItem.title = nil
+        navigationItem.largeTitleDisplayMode = .never
         buildMap()
         buildIntro()
         locManager.delegate = self
@@ -74,11 +79,16 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
     }
 
     func buildMap() {
-        mapView.frame = view.bounds
-        mapView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         mapView.delegate = self
         mapView.showsUserLocation = true
+        mapView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(mapView)
+        NSLayoutConstraint.activate([
+            mapView.topAnchor.constraint(equalTo: view.topAnchor),
+            mapView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            mapView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            mapView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+        ])
 
         radiusPicker.selectedSegmentIndex = radiusOptions.firstIndex(of: EchoService.radiusMiles) ?? 1
         radiusPicker.backgroundColor = .systemBackground
@@ -123,7 +133,8 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         let allowed = m.authorizationStatus == .authorizedWhenInUse || m.authorizationStatus == .authorizedAlways
         introView.isHidden = allowed
         mapView.isHidden = !allowed
-        if allowed { m.requestLocation(); loadConcerts() }
+        // Concerts load once the real location arrives, so an old search can't replace a newer one
+        if allowed { m.requestLocation() }
     }
 
     func locationManager(_ m: CLLocationManager, didUpdateLocations locs: [CLLocation]) {
@@ -133,6 +144,10 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
 
     func locationManager(_ m: CLLocationManager, didFailWithError error: Error) {
         print("Location error:", error)
+        if here == nil {
+            here = fallbackLocation
+            loadConcerts()
+        }
     }
 
     func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
@@ -169,8 +184,17 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         present(sheet, animated: true)
     }
 
+    // Firestore crashes on an empty user ID, so stop here if nobody is logged in
+    func isLoggedIn() -> Bool {
+        if EchoService.uid.isEmpty {
+            echoAlert("Not logged in", "Please log in again to use Echo.")
+            return false
+        }
+        return true
+    }
+
     func addToCalendar(_ c: EchoConcert) {
-        guard let here = here else { return }
+        guard let here = here, isLoggedIn() else { return }
         EchoService.markGoing(c, from: here)
         EchoService.addToCalendar(c) { saved in
             if saved {
@@ -182,7 +206,7 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
     }
 
     func findBuddy(_ c: EchoConcert) {
-        guard let here = here else { return }
+        guard let here = here, isLoggedIn() else { return }
         let ask = UIAlertController(title: "Find a concert buddy?",
                                     message: "Others going to \(c.name) will be able to see you too.",
                                     preferredStyle: .alert)
@@ -193,7 +217,8 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
             self.navigationController?.pushViewController(BuddySwipeViewController(concert: c, location: here), animated: true)
         })
         present(ask, animated: true)
-    }}
+    }
+}
 
 func echoButton(_ title: String, filled: Bool, action: @escaping () -> Void) -> UIButton {
     var config: UIButton.Configuration = filled ? .filled() : .plain()

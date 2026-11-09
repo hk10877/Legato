@@ -129,23 +129,25 @@ enum EchoService {
         let likes = db.collection("echoLikes")
         likes.document("\(concert.id)_\(uid)_\(buddy.uid)").setData([
             "concertId": concert.id, "from": uid, "to": buddy.uid, "liked": liked
-        ])
-        guard liked else { return completion(false) }
+        ]) { _ in
+            guard liked else { return completion(false) }
 
-        likes.document("\(concert.id)_\(buddy.uid)_\(uid)").getDocument { snap, _ in
-            let isMatch = snap?.data()?["liked"] as? Bool ?? false
-            if isMatch {
-                let pair = [uid, buddy.uid].sorted()
-                db.collection("echoMatches").document("\(concert.id)_\(pair[0])_\(pair[1])").setData([
-                    "concertId": concert.id,
-                    "concertName": concert.name,
-                    "users": pair,
-                    // Both usernames, so the Matches list can show who you matched with
-                    "names": [uid: username, buddy.uid: buddy.username],
-                    "createdAt": FieldValue.serverTimestamp()
-                ])
+            // Check their like only after ours is saved, so two people liking at the same time still match
+            likes.document("\(concert.id)_\(buddy.uid)_\(uid)").getDocument { snap, _ in
+                let isMatch = snap?.data()?["liked"] as? Bool ?? false
+                if isMatch {
+                    let pair = [uid, buddy.uid].sorted()
+                    db.collection("echoMatches").document("\(concert.id)_\(pair[0])_\(pair[1])").setData([
+                        "concertId": concert.id,
+                        "concertName": concert.name,
+                        "users": pair,
+                        // Both usernames, so the Matches list can show who you matched with
+                        "names": [uid: username, buddy.uid: buddy.username],
+                        "createdAt": FieldValue.serverTimestamp()
+                    ])
+                }
+                completion(isMatch)
             }
-            completion(isMatch)
         }
     }
 }
