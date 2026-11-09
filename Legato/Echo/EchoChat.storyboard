@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Matches-->
+        <scene sceneID="EcC-001-cht">
+            <objects>
+                <tableViewController storyboardIdentifier="EchoMatchesViewController" id="EcC-VC-001" customClass="EchoMatchesViewController" customModule="Legato" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" id="EcC-002-cht">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" name="LegatoCream"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="MatchCell" id="EcC-003-cht">
+                                <rect key="frame" x="20" y="55.333332061767578" width="353" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="EcC-003-cht" id="EcC-004-cht">
+                                    <rect key="frame" x="0.0" y="0.0" width="322.66666666666669" height="44"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <segue destination="EcC-VC-002" kind="show" identifier="showChat" id="EcC-005-cht"/>
+                                </connections>
+                            </tableViewCell>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="EmptyCell" id="EcC-006-cht">
+                                <rect key="frame" x="20" y="99.333332061767578" width="353" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="EcC-006-cht" id="EcC-007-cht">
+                                    <rect key="frame" x="0.0" y="0.0" width="353" height="44"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="EcC-VC-001" id="EcC-008-cht"/>
+                            <outlet property="delegate" destination="EcC-VC-001" id="EcC-009-cht"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Matches" largeTitleDisplayMode="never" id="EcC-010-cht"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="EcC-011-cht" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </scene>
+        <!--Chat-->
+        <scene sceneID="EcC-012-cht">
+            <objects>
+                <viewController storyboardIdentifier="EchoChatViewController" id="EcC-VC-002" customClass="EchoChatViewController" customModule="Legato" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="EcC-013-cht">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="interactive" dataMode="prototypes" style="plain" separatorStyle="none" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="EcC-014-cht">
+                                <rect key="frame" x="0.0" y="59" width="393" height="681"/>
+                                <color key="backgroundColor" name="LegatoCream"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="MessageCell" id="EcC-015-cht">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="EcC-015-cht" id="EcC-016-cht">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="44"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </tableViewCellContentView>
+                                        <color key="backgroundColor" name="LegatoCream"/>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="EcC-VC-002" id="EcC-017-cht"/>
+                                </connections>
+                            </tableView>
+                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="EcC-018-cht">
+                                <rect key="frame" x="16" y="748" width="361" height="44"/>
+                                <subviews>
+                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Message…" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="EcC-019-cht">
+                                        <rect key="frame" x="0.0" y="0.0" width="309" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="EcC-020-cht"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <textInputTraits key="textInputTraits" returnKeyType="send"/>
+                                        <connections>
+                                            <outlet property="delegate" destination="EcC-VC-002" id="EcC-021-cht"/>
+                                        </connections>
+                                    </textField>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EcC-022-cht">
+                                        <rect key="frame" x="317" y="0.0" width="44" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="44" id="EcC-023-cht"/>
+                                            <constraint firstAttribute="height" constant="44" id="EcC-024-cht"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <color key="tintColor" name="LegatoBlue"/>
+                                        <state key="normal" image="paperplane.fill" catalog="system">
+                                            <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="20"/>
+                                        </state>
+                                        <connections>
+                                            <action selector="sendTapped:" destination="EcC-VC-002" eventType="touchUpInside" id="EcC-025-cht"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="EcC-026-cht"/>
+                        <color key="backgroundColor" name="LegatoCream"/>
+                        <constraints>
+                            <constraint firstItem="EcC-014-cht" firstAttribute="top" secondItem="EcC-026-cht" secondAttribute="top" id="EcC-027-cht"/>
+                            <constraint firstItem="EcC-014-cht" firstAttribute="leading" secondItem="EcC-026-cht" secondAttribute="leading" id="EcC-028-cht"/>
+                            <constraint firstItem="EcC-026-cht" firstAttribute="trailing" secondItem="EcC-014-cht" secondAttribute="trailing" id="EcC-029-cht"/>
+                            <constraint firstItem="EcC-018-cht" firstAttribute="top" secondItem="EcC-014-cht" secondAttribute="bottom" constant="8" id="EcC-030-cht"/>
+                            <constraint firstItem="EcC-018-cht" firstAttribute="leading" secondItem="EcC-026-cht" secondAttribute="leading" constant="16" id="EcC-031-cht"/>
+                            <constraint firstItem="EcC-026-cht" firstAttribute="trailing" secondItem="EcC-018-cht" secondAttribute="trailing" constant="16" id="EcC-032-cht"/>
+                            <constraint firstItem="EcC-026-cht" firstAttribute="bottom" secondItem="EcC-018-cht" secondAttribute="bottom" constant="8" id="EcC-033-cht"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Chat" largeTitleDisplayMode="never" id="EcC-034-cht"/>
+                    <connections>
+                        <outlet property="inputBottomConstraint" destination="EcC-033-cht" id="EcC-035-cht"/>
+                        <outlet property="inputStackView" destination="EcC-018-cht" id="EcC-036-cht"/>
+                        <outlet property="messageTextField" destination="EcC-019-cht" id="EcC-037-cht"/>
+                        <outlet property="tableView" destination="EcC-014-cht" id="EcC-038-cht"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="EcC-039-cht" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="700" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="paperplane.fill" catalog="system" width="128" height="119"/>
+        <namedColor name="LegatoBlue">
+            <color red="0.16470588235294117" green="0.38823529411764707" blue="0.7686274509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="LegatoCream">
+            <color red="0.98039215686274506" green="0.96470588235294119" blue="0.92549019607843142" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

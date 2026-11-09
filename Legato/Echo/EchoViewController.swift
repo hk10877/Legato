@@ -21,6 +21,15 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         buildIntro()
         locManager.delegate = self
         locationManagerDidChangeAuthorization(locManager)
+        // Chat bubble button that opens your Echo matches
+        navigationItem.rightBarButtonItem = UIBarButtonItem(image: UIImage(systemName: "bubble.left.and.bubble.right"),
+                                                            primaryAction: UIAction { _ in self.showMatches() })
+    }
+
+    func showMatches() {
+        let storyboard = UIStoryboard(name: "EchoChat", bundle: nil)
+        let matches = storyboard.instantiateViewController(withIdentifier: "EchoMatchesViewController")
+        navigationController?.pushViewController(matches, animated: true)
     }
 
     func buildIntro() {

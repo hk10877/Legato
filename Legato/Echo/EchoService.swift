@@ -140,6 +140,8 @@ enum EchoService {
                     "concertId": concert.id,
                     "concertName": concert.name,
                     "users": pair,
+                    // Both usernames, so the Matches list can show who you matched with
+                    "names": [uid: username, buddy.uid: buddy.username],
                     "createdAt": FieldValue.serverTimestamp()
                 ])
             }

@@ -35,14 +35,6 @@
             </objects>
             <point key="canvasLocation" x="600" y="-400"/>
         </scene>
-        <!--Stars-->
-        <scene sceneID="Tab-011-bat">
-            <objects>
-                <viewControllerPlaceholder storyboardName="Stars" id="Sta-Ref-001" sceneMemberID="viewController"/>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="Tab-012-bat" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="600" y="-200"/>
-        </scene>
         <!--Echo-->
         <scene sceneID="Tab-013-bat">
             <objects>

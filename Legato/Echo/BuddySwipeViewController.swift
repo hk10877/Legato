@@ -129,11 +129,14 @@ class BuddySwipeViewController: UIViewController {
 
     func swipe(liked: Bool) {
         guard let buddy = buddies.first else { return }
+        // Remove now and block taps so a double tap can't remove from an empty list
+        buddies.removeFirst()
+        view.isUserInteractionEnabled = false
 
         UIView.animate(withDuration: 0.25, animations: {
             self.card.transform = CGAffineTransform(translationX: liked ? 500 : -500, y: 0).rotated(by: liked ? 0.3 : -0.3)
         }, completion: { _ in
-            self.buddies.removeFirst()
+            self.view.isUserInteractionEnabled = true
             self.showNext()
         })
 
@@ -145,7 +148,13 @@ class BuddySwipeViewController: UIViewController {
     }
 
     func openChat(with buddy: EchoBuddy) {
-        echoAlert("Chat coming soon", "You'll be able to message @\(buddy.username) here.")
+        let storyboard = UIStoryboard(name: "EchoChat", bundle: nil)
+        guard let chat = storyboard.instantiateViewController(withIdentifier: "EchoChatViewController") as? EchoChatViewController else {
+            return
+        }
+        chat.matchID = EchoChatService.matchID(concertId: concert.id, buddyUid: buddy.uid)
+        chat.buddyName = buddy.username
+        navigationController?.pushViewController(chat, animated: true)
     }
 }
 
