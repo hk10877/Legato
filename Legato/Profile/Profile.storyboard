@@ -58,7 +58,7 @@
                                                 <color key="textColor" name="LegatoMuted"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Bio goes here." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-413-pn4">
+                                            <label opaque="NO" contentMode="left" text="Bio goes here." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-413-pn4">
                                                 <rect key="frame" x="0.0" y="52.333333333333343" width="249" height="18"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                                 <color key="textColor" name="LegatoInk"/>
@@ -68,11 +68,11 @@
                                     </stackView>
                                 </subviews>
                             </stackView>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="tbl-414-po5">
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="tbl-414-po5">
                                 <rect key="frame" x="0.0" y="284" width="393" height="568"/>
                                 <color key="backgroundColor" name="LegatoCream"/>
                                 <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="ProfileCell" id="cel-415-pp6">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="ProfileCell" id="cel-415-pp6">
                                         <rect key="frame" x="20" y="55.333332061767578" width="353" height="51"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="cel-415-pp6" id="ccv-416-pq7">
@@ -105,6 +105,8 @@
                     <connections>
                         <outlet property="tableView" destination="tbl-414-po5" id="out-428-qc9"/>
                         <outlet property="usernameLabel" destination="lbl-411-pl2" id="z5X-DB-exY"/>
+                        <outlet property="followCountsLabel" destination="lbl-412-pm3" id="out-501-pf1"/>
+                        <outlet property="bioLabel" destination="lbl-413-pn4" id="out-502-pf2"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="frs-429-qd0" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -118,6 +120,75 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="frs-431-qf2" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="723" y="0.0"/>
+        </scene>
+        <!--Find People-->
+        <scene sceneID="Fnd-001-ppl">
+            <objects>
+                <tableViewController storyboardIdentifier="FindPeopleViewController" id="Fnd-VC-001" customClass="FindPeopleViewController" customModule="Legato" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" id="Fnd-002-ppl">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" name="LegatoCream"/>
+                        <searchBar key="tableHeaderView" contentMode="redraw" searchBarStyle="minimal" placeholder="Search user IDs" id="Fnd-003-ppl">
+                            <rect key="frame" x="0.0" y="0.0" width="393" height="56"/>
+                            <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
+                            <textInputTraits key="textInputTraits" autocapitalizationType="none" autocorrectionType="no" spellCheckingType="no"/>
+                            <connections>
+                                <outlet property="delegate" destination="Fnd-VC-001" id="Fnd-004-ppl"/>
+                            </connections>
+                        </searchBar>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="PersonCell" id="Fnd-005-ppl">
+                                <rect key="frame" x="20" y="111.33333206176758" width="353" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Fnd-005-ppl" id="Fnd-006-ppl">
+                                    <rect key="frame" x="0.0" y="0.0" width="353" height="44"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="Fnd-VC-001" id="Fnd-007-ppl"/>
+                            <outlet property="delegate" destination="Fnd-VC-001" id="Fnd-008-ppl"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Find People" largeTitleDisplayMode="never" id="Fnd-009-ppl"/>
+                    <connections>
+                        <outlet property="searchBar" destination="Fnd-003-ppl" id="Fnd-010-ppl"/>
+                    </connections>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Fnd-011-ppl" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="146" y="900"/>
+        </scene>
+        <!--Following & Followers-->
+        <scene sceneID="Fol-001-lst">
+            <objects>
+                <tableViewController storyboardIdentifier="FollowListViewController" id="Fol-VC-001" customClass="FollowListViewController" customModule="Legato" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" id="Fol-002-lst">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" name="LegatoCream"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="PersonCell" id="Fol-003-lst">
+                                <rect key="frame" x="20" y="55.333332061767578" width="353" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Fol-003-lst" id="Fol-004-lst">
+                                    <rect key="frame" x="0.0" y="0.0" width="353" height="44"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="Fol-VC-001" id="Fol-005-lst"/>
+                            <outlet property="delegate" destination="Fol-VC-001" id="Fol-006-lst"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Following &amp; Followers" largeTitleDisplayMode="never" id="Fol-007-lst"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Fol-008-lst" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="723" y="900"/>
         </scene>
     </scenes>
     <resources>

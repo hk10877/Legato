@@ -70,6 +70,8 @@ class SignUpViewController: UIViewController, UITextFieldDelegate {
             let changeRequest = authResult?.user.createProfileChangeRequest()
             changeRequest?.displayName = userID
             changeRequest?.commitChanges { _ in
+                // Saves the user ID so other people can find this account in Find People
+                UserProfileService.saveMyProfile(userID: userID)
                 self.performSegue(withIdentifier: "showMain", sender: self)
             }
         }

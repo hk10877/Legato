@@ -92,6 +92,8 @@ class NowPlayingViewController: UIViewController {
         stopPlayer()
         currentIndex = index
         let song = songs[index]
+        // Remembers this song for Recently Viewed on the Profile
+        UserProfileService.saveRecentlyViewed(song: song)
         titleLabel.text = song.title
         subtitleLabel.text = "\(song.artist) · \(song.albumTitle)"
         timeSlider.value = 0

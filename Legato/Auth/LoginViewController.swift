@@ -80,6 +80,10 @@ class LoginViewController: UIViewController, UITextFieldDelegate {
             }
             
             // successful sign-in
+            // Saves the user ID so other people can find this account in Find People
+            if let userID = Auth.auth().currentUser?.displayName {
+                UserProfileService.saveMyProfile(userID: userID)
+            }
             self.performSegue(withIdentifier: "loginToHome", sender: self)
         }
     }
