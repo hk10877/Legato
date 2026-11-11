@@ -16,9 +16,11 @@ class AlbumViewController: UITableViewController {
     var albumID: Int?
     var album: Album?
     var songs: [Song] = []
+    var myRatings: [Int: Int] = [:] // user's song ratings for this album, by songID
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        loadRatings()
         titleLabel.text = ""
         subtitleLabel.text = ""
         ratingLabel.text = "No ratings yet"
@@ -85,7 +87,11 @@ class AlbumViewController: UITableViewController {
         let song = songs[indexPath.row]
         var content = UIListContentConfiguration.valueCell()
         content.text = "\(song.trackNumber). \(song.title)"
-        content.secondaryText = song.lengthText
+        if let value = myRatings[song.id] {
+            content.secondaryText = "★ \(RatingService.convertStarText(fromHalfStars: Double(value))) \(song.lengthText)"
+        } else {
+            content.secondaryText = song.lengthText
+        }
         cell.contentConfiguration = content
         return cell
     }
@@ -99,6 +105,25 @@ class AlbumViewController: UITableViewController {
             nowPlaying.albumID = albumID
         } else if segue.identifier == "showComments", let comments = segue.destination as? CommentsViewController {
             comments.album = album
+        }
+    }
+    
+    func loadRatings() {
+        guard let albumID = albumID else {
+            return
+        }
+        RatingService.fetchMyRatings(albumId: albumID) { ratings in
+            self.myRatings = ratings ?? [:]
+            self.tableView.reloadData()
+        }
+        RatingService.fetchAlbumRating(albumId: albumID) { average, failed in
+            if let average = average {
+                self.ratingLabel.text = "\(RatingService.convertStarText(fromHalfStars: average)) average"
+            } else if failed {
+                self.ratingLabel.text = "Ratings unavailable"
+            } else {
+                self.ratingLabel.text = "No ratings yet"
+            }
         }
     }
 }

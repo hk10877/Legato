@@ -32,9 +32,8 @@ class RatingService {
     }
     
     // convert rating from 1 to 10 to stars scale from 1 to 5
-    static func convertStarText(fromHalfStars value: Int) -> String {
-        let stars = Double(value) / 2
-        return String(format: "%.1f", stars)
+    static func convertStarText(fromHalfStars halfStars: Double) -> String {
+        return String(format: "%.1f", halfStars / 2)
     }
     
     static func fetchMyRating(songId: Int, completion: @escaping (Int?, Bool) -> Void) {
@@ -153,5 +152,61 @@ class RatingService {
             }
             completion(error == nil)
         })
+    }
+    
+    static func fetchAlbumRating(albumId: Int, completion: @escaping (Double?, Bool) -> Void) {
+        db.collection(songsCollection).whereField("albumID", isEqualTo: albumId).getDocuments { snapshot, error in
+            guard let snapshot = snapshot, error == nil else {
+                // error in Firestore
+                completion(nil, true)
+                return
+            }
+            
+            // populate song averages
+            var songAverages: [Double] = []
+            for document in snapshot.documents {
+                let total = document.data()["ratingTotal"] as? Int ?? 0
+                let count = document.data()["ratingCount"] as? Int ?? 0
+                if count > 0 {
+                    songAverages.append(Double(total) / Double(count))
+                }
+            }
+            
+            // no songs have been rated yet
+            if songAverages.isEmpty {
+                completion(nil, false)
+                return
+            }
+            
+            // calculate album average using individaul song averages
+            let albumAverage = songAverages.reduce(0, +) / Double(songAverages.count)
+            completion(albumAverage, false)
+        }
+    }
+    
+    static func fetchMyRatings(albumId: Int, completion: @escaping ([Int: Int]?) -> Void) {
+        // if user is not signed in
+        guard let userId = currentUserId() else {
+            completion(nil)
+            return
+        }
+        
+        db.collection(ratingsCollection).whereField("userID", isEqualTo: userId).whereField("albumID", isEqualTo: albumId).getDocuments { snapshot, error in
+            guard let snapshot = snapshot, error == nil else {
+                // error in Firestore
+                completion(nil)
+                return
+            }
+            
+            // go through documents and assign ratings to songs
+            var ratings: [Int: Int] = [:]
+            for document in snapshot.documents {
+                let data = document.data()
+                if let songID = data["songID"] as? Int, let value = data["value"] as? Int {
+                    ratings[songID] = value
+                }
+            }
+            completion(ratings)
+        }
     }
 }
