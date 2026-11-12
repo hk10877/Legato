@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Ech-Nav-001">
-    <device id="retina6_3" orientation="portrait" appearance="light"/>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Ech-Nav-001">
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -14,7 +14,7 @@
                 <navigationController id="Ech-Nav-001" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Echo" image="person.2" catalog="system" id="Ech-001-hce"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="Ech-002-hce">
-                        <rect key="frame" x="0.0" y="62" width="402" height="106"/>
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
@@ -25,27 +25,366 @@
             </objects>
             <point key="canvasLocation" x="-520" y="0.0"/>
         </scene>
-        <!--Echo-->
+        <!--Echo View Controller-->
         <scene sceneID="Ech-009-hce">
             <objects>
                 <viewController id="Ech-VC-001" customClass="EchoViewController" customModule="Legato" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Ech-006-hce">
-                        <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" mapType="standard" showsUserLocation="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-011-map">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <connections>
+                                    <outlet property="delegate" destination="Ech-VC-001" id="Ech-012-map"/>
+                                </connections>
+                            </mapView>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="1" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-013-rad">
+                                <rect key="frame" x="20" y="111" width="353" height="32"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <segments>
+                                    <segment title="10 mi"/>
+                                    <segment title="25 mi"/>
+                                    <segment title="50 mi"/>
+                                    <segment title="100 mi"/>
+                                </segments>
+                                <color key="selectedSegmentTintColor" name="LegatoBlue"/>
+                                <connections>
+                                    <action selector="radiusChanged:" destination="Ech-VC-001" eventType="valueChanged" id="Ech-014-rad"/>
+                                </connections>
+                            </segmentedControl>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-015-int">
+                                <rect key="frame" x="32" y="250" width="329" height="400"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="globe.americas.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-016-int">
+                                        <rect key="frame" x="0.0" y="0.0" width="329" height="160"/>
+                                        <color key="tintColor" name="LegatoBlue"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="160" id="Ech-017-int"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Find shows near you" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-018-int">
+                                        <rect key="frame" x="0.0" y="176" width="329" height="34"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                        <color key="textColor" name="LegatoInk"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="We use your location to show concerts and buddies nearby." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-019-int">
+                                        <rect key="frame" x="0.0" y="226" width="329" height="41"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <color key="textColor" name="LegatoMuted"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-020-int">
+                                        <rect key="frame" x="0.0" y="283" width="329" height="52"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="52" id="Ech-021-int"/>
+                                        </constraints>
+                                        <state key="normal" title="Allow While Using App"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Allow While Using App" cornerStyle="capsule">
+                                            <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <color key="baseBackgroundColor" name="LegatoBlue"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="allowTapped:" destination="Ech-VC-001" eventType="touchUpInside" id="Ech-022-int"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-023-int">
+                                        <rect key="frame" x="0.0" y="351" width="329" height="52"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="52" id="Ech-024-int"/>
+                                        </constraints>
+                                        <state key="normal" title="Not Now"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Not Now" cornerStyle="capsule">
+                                            <backgroundConfiguration key="background" strokeWidth="2">
+                                                <color key="strokeColor" name="LegatoBlue"/>
+                                            </backgroundConfiguration>
+                                            <color key="baseForegroundColor" name="LegatoBlue"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="notNowTapped:" destination="Ech-VC-001" eventType="touchUpInside" id="Ech-025-int"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="Ech-007-hce"/>
                         <color key="backgroundColor" name="LegatoCream"/>
+                        <constraints>
+                            <constraint firstItem="Ech-011-map" firstAttribute="top" secondItem="Ech-006-hce" secondAttribute="top" id="Ech-026-con"/>
+                            <constraint firstItem="Ech-011-map" firstAttribute="leading" secondItem="Ech-006-hce" secondAttribute="leading" id="Ech-027-con"/>
+                            <constraint firstAttribute="trailing" secondItem="Ech-011-map" secondAttribute="trailing" id="Ech-028-con"/>
+                            <constraint firstAttribute="bottom" secondItem="Ech-011-map" secondAttribute="bottom" id="Ech-029-con"/>
+                            <constraint firstItem="Ech-013-rad" firstAttribute="top" secondItem="Ech-007-hce" secondAttribute="top" constant="8" id="Ech-030-con"/>
+                            <constraint firstItem="Ech-013-rad" firstAttribute="leading" secondItem="Ech-006-hce" secondAttribute="leading" constant="20" id="Ech-031-con"/>
+                            <constraint firstAttribute="trailing" secondItem="Ech-013-rad" secondAttribute="trailing" constant="20" id="Ech-032-con"/>
+                            <constraint firstItem="Ech-015-int" firstAttribute="centerY" secondItem="Ech-007-hce" secondAttribute="centerY" id="Ech-033-con"/>
+                            <constraint firstItem="Ech-015-int" firstAttribute="leading" secondItem="Ech-006-hce" secondAttribute="leading" constant="32" id="Ech-034-con"/>
+                            <constraint firstAttribute="trailing" secondItem="Ech-015-int" secondAttribute="trailing" constant="32" id="Ech-035-con"/>
+                        </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Echo" id="Ech-008-hce"/>
+                    <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="Ech-008-hce">
+                        <barButtonItem key="rightBarButtonItem" image="bubble.left.and.bubble.right" catalog="system" id="Ech-036-mat">
+                            <connections>
+                                <segue destination="Ech-Ref-002" kind="show" identifier="showMatches" id="Ech-037-mat"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="introStackView" destination="Ech-015-int" id="Ech-038-out"/>
+                        <outlet property="mapView" destination="Ech-011-map" id="Ech-039-out"/>
+                        <outlet property="radiusControl" destination="Ech-013-rad" id="Ech-040-out"/>
+                        <segue destination="Ech-VC-002" kind="show" identifier="showBuddy" id="Ech-041-seg"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ech-010-hce" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="146" y="0.0"/>
         </scene>
+        <!--EchoMatchesViewController-->
+        <scene sceneID="Ech-042-ref">
+            <objects>
+                <viewControllerPlaceholder storyboardName="EchoChat" referencedIdentifier="EchoMatchesViewController" id="Ech-Ref-002" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ech-043-ref" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="146" y="-500"/>
+        </scene>
+        <!--Find a Buddy-->
+        <scene sceneID="Ech-044-bud">
+            <objects>
+                <viewController id="Ech-VC-002" customClass="BuddySwipeViewController" customModule="Legato" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Ech-045-bud">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-046-crd">
+                                <rect key="frame" x="32" y="127" width="329" height="380"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-047-crd">
+                                        <rect key="frame" x="20" y="104" width="289" height="172"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="person.crop.circle.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-048-crd">
+                                                <rect key="frame" x="0.0" y="0.0" width="289" height="120"/>
+                                                <color key="tintColor" name="LegatoBlue"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="120" id="Ech-049-crd"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="@buddy" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-050-crd">
+                                                <rect key="frame" x="0.0" y="132" width="289" height="31"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="26"/>
+                                                <color key="textColor" name="LegatoInk"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1.0 mi away" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-051-crd">
+                                                <rect key="frame" x="0.0" y="175" width="289" height="21"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <color key="textColor" name="LegatoMuted"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" red="0.16470588235294117" green="0.38823529411764707" blue="0.7686274509803922" alpha="0.14999999999999999" colorSpace="custom" customColorSpace="sRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="380" id="Ech-052-crd"/>
+                                    <constraint firstItem="Ech-047-crd" firstAttribute="centerY" secondItem="Ech-046-crd" secondAttribute="centerY" id="Ech-053-crd"/>
+                                    <constraint firstItem="Ech-047-crd" firstAttribute="leading" secondItem="Ech-046-crd" secondAttribute="leading" constant="20" id="Ech-054-crd"/>
+                                    <constraint firstAttribute="trailing" secondItem="Ech-047-crd" secondAttribute="trailing" constant="20" id="Ech-055-crd"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="24"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                        <integer key="value" value="2"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <outletCollection property="gestureRecognizers" destination="Ech-056-pan" appends="YES" id="Ech-057-pan"/>
+                                </connections>
+                            </view>
+                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-058-btn">
+                                <rect key="frame" x="32" y="539" width="329" height="52"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-059-btn">
+                                        <rect key="frame" x="0.0" y="0.0" width="154.5" height="52"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="52" id="Ech-060-btn"/>
+                                        </constraints>
+                                        <state key="normal" title="PASS"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="PASS" cornerStyle="capsule">
+                                            <backgroundConfiguration key="background" strokeWidth="2">
+                                                <color key="strokeColor" name="LegatoBlue"/>
+                                            </backgroundConfiguration>
+                                            <color key="baseForegroundColor" name="LegatoBlue"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="passTapped:" destination="Ech-VC-002" eventType="touchUpInside" id="Ech-061-btn"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-062-btn">
+                                        <rect key="frame" x="174.5" y="0.0" width="154.5" height="52"/>
+                                        <state key="normal" title="LIKE"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="LIKE" cornerStyle="capsule">
+                                            <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <color key="baseBackgroundColor" name="LegatoBlue"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="likeTapped:" destination="Ech-VC-002" eventType="touchUpInside" id="Ech-063-btn"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Finding buddies…" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-064-emp">
+                                <rect key="frame" x="32" y="415.66666666666669" width="329" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" name="LegatoMuted"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Ech-065-bud"/>
+                        <color key="backgroundColor" name="LegatoCream"/>
+                        <constraints>
+                            <constraint firstItem="Ech-046-crd" firstAttribute="top" secondItem="Ech-065-bud" secondAttribute="top" constant="24" id="Ech-066-con"/>
+                            <constraint firstItem="Ech-046-crd" firstAttribute="leading" secondItem="Ech-045-bud" secondAttribute="leading" constant="32" id="Ech-067-con"/>
+                            <constraint firstAttribute="trailing" secondItem="Ech-046-crd" secondAttribute="trailing" constant="32" id="Ech-068-con"/>
+                            <constraint firstItem="Ech-058-btn" firstAttribute="top" secondItem="Ech-046-crd" secondAttribute="bottom" constant="32" id="Ech-069-con"/>
+                            <constraint firstItem="Ech-058-btn" firstAttribute="leading" secondItem="Ech-045-bud" secondAttribute="leading" constant="32" id="Ech-070-con"/>
+                            <constraint firstAttribute="trailing" secondItem="Ech-058-btn" secondAttribute="trailing" constant="32" id="Ech-071-con"/>
+                            <constraint firstItem="Ech-064-emp" firstAttribute="centerY" secondItem="Ech-045-bud" secondAttribute="centerY" id="Ech-072-con"/>
+                            <constraint firstItem="Ech-064-emp" firstAttribute="leading" secondItem="Ech-045-bud" secondAttribute="leading" constant="32" id="Ech-073-con"/>
+                            <constraint firstAttribute="trailing" secondItem="Ech-064-emp" secondAttribute="trailing" constant="32" id="Ech-074-con"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Find a Buddy" largeTitleDisplayMode="never" id="Ech-075-bud"/>
+                    <connections>
+                        <outlet property="buttonsStackView" destination="Ech-058-btn" id="Ech-076-out"/>
+                        <outlet property="card" destination="Ech-046-crd" id="Ech-077-out"/>
+                        <outlet property="emptyLabel" destination="Ech-064-emp" id="Ech-078-out"/>
+                        <outlet property="infoLabel" destination="Ech-051-crd" id="Ech-079-out"/>
+                        <outlet property="nameLabel" destination="Ech-050-crd" id="Ech-080-out"/>
+                        <segue destination="Ech-VC-003" kind="presentation" identifier="showMatch" id="Ech-081-seg"/>
+                        <segue destination="Ech-Ref-003" kind="show" identifier="showChat" id="Ech-082-seg"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ech-083-bud" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <panGestureRecognizer minimumNumberOfTouches="1" id="Ech-056-pan">
+                    <connections>
+                        <action selector="dragged:" destination="Ech-VC-002" id="Ech-084-pan"/>
+                    </connections>
+                </panGestureRecognizer>
+            </objects>
+            <point key="canvasLocation" x="812" y="0.0"/>
+        </scene>
+        <!--Echo Match View Controller-->
+        <scene sceneID="Ech-085-mch">
+            <objects>
+                <viewController id="Ech-VC-003" customClass="EchoMatchViewController" customModule="Legato" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Ech-086-mch">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-087-mch">
+                                <rect key="frame" x="32" y="200" width="329" height="400"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="It's a match!" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-088-mch">
+                                        <rect key="frame" x="0.0" y="0.0" width="329" height="41"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="34"/>
+                                        <color key="textColor" name="LegatoInk"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="person.2.circle.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-089-mch">
+                                        <rect key="frame" x="0.0" y="61" width="329" height="140"/>
+                                        <color key="tintColor" name="LegatoBlue"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="140" id="Ech-090-mch"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You and @buddy ECHOED!" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-091-mch">
+                                        <rect key="frame" x="0.0" y="221" width="329" height="24"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                                        <color key="textColor" name="LegatoInk"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-092-mch">
+                                        <rect key="frame" x="0.0" y="265" width="329" height="52"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="52" id="Ech-093-mch"/>
+                                        </constraints>
+                                        <state key="normal" title="Send Message"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Send Message" cornerStyle="capsule">
+                                            <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <color key="baseBackgroundColor" name="LegatoBlue"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="sendMessageTapped:" destination="Ech-VC-003" eventType="touchUpInside" id="Ech-094-mch"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ech-095-mch">
+                                        <rect key="frame" x="0.0" y="337" width="329" height="52"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="52" id="Ech-096-mch"/>
+                                        </constraints>
+                                        <state key="normal" title="Keep Swiping"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Keep Swiping" cornerStyle="capsule">
+                                            <backgroundConfiguration key="background" strokeWidth="2">
+                                                <color key="strokeColor" name="LegatoBlue"/>
+                                            </backgroundConfiguration>
+                                            <color key="baseForegroundColor" name="LegatoBlue"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="keepSwipingTapped:" destination="Ech-VC-003" eventType="touchUpInside" id="Ech-097-mch"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Ech-098-mch"/>
+                        <color key="backgroundColor" name="LegatoCream"/>
+                        <constraints>
+                            <constraint firstItem="Ech-087-mch" firstAttribute="centerY" secondItem="Ech-086-mch" secondAttribute="centerY" id="Ech-099-con"/>
+                            <constraint firstItem="Ech-087-mch" firstAttribute="leading" secondItem="Ech-086-mch" secondAttribute="leading" constant="32" id="Ech-100-con"/>
+                            <constraint firstAttribute="trailing" secondItem="Ech-087-mch" secondAttribute="trailing" constant="32" id="Ech-101-con"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="subtitleLabel" destination="Ech-091-mch" id="Ech-102-out"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ech-103-mch" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1478" y="0.0"/>
+        </scene>
+        <!--EchoChatViewController-->
+        <scene sceneID="Ech-104-ref">
+            <objects>
+                <viewControllerPlaceholder storyboardName="EchoChat" referencedIdentifier="EchoChatViewController" id="Ech-Ref-003" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ech-105-ref" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="812" y="-500"/>
+        </scene>
     </scenes>
     <resources>
-        <image name="person.2" catalog="system" width="128" height="90"/>
+        <image name="bubble.left.and.bubble.right" catalog="system" width="32" height="32"/>
+        <image name="globe.americas.fill" catalog="system" width="32" height="32"/>
+        <image name="person.2" catalog="system" width="32" height="32"/>
+        <image name="person.2.circle.fill" catalog="system" width="32" height="32"/>
+        <image name="person.crop.circle.fill" catalog="system" width="32" height="32"/>
+        <namedColor name="LegatoBlue">
+            <color red="0.16470588235294117" green="0.38823529411764707" blue="0.7686274509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <namedColor name="LegatoCream">
             <color red="0.98039215686274506" green="0.96470588235294119" blue="0.92549019607843142" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
+        <namedColor name="LegatoInk">
+            <color red="0.10000000000000001" green="0.10000000000000001" blue="0.10000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="LegatoMuted">
+            <color red="0.40000000000000002" green="0.40000000000000002" blue="0.40000000000000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
     </resources>
 </document>

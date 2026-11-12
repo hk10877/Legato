@@ -16,11 +16,6 @@ final class AlbumPickerViewController: UITableViewController, UISearchBarDelegat
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Choose a Release"
-        navigationItem.largeTitleDisplayMode = .never
-        tableView.backgroundColor = PartyStyle.cream
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "AlbumCell")
-
         searchController.searchBar.placeholder = "Search an artist or album"
         searchController.searchBar.delegate = self
         searchController.obscuresBackgroundDuringPresentation = false

@@ -258,7 +258,12 @@ class ProfileViewController: UIViewController, UITableViewDataSource, UITableVie
             openSong(ratedSongs[indexPath.row])
         } else {
             let party = myParties[indexPath.row]
-            navigationController?.pushViewController(PartyRoomViewController(partyID: party.id), animated: true)
+            let partyStoryboard = UIStoryboard(name: "Party", bundle: nil)
+            guard let room = partyStoryboard.instantiateViewController(withIdentifier: "PartyRoomViewController") as? PartyRoomViewController else {
+                return
+            }
+            room.partyID = party.id
+            navigationController?.pushViewController(room, animated: true)
         }
     }
 }

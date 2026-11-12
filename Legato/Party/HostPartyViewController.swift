@@ -8,168 +8,52 @@
 import UIKit
 
 final class HostPartyViewController: UIViewController, UITextFieldDelegate {
+    @IBOutlet weak var scrollView: UIScrollView!
+    @IBOutlet weak var scrollBottomConstraint: NSLayoutConstraint!
+    @IBOutlet weak var coverImageView: UIImageView!
+    @IBOutlet weak var albumButton: UIButton!
+    @IBOutlet weak var nameField: UITextField!
+    @IBOutlet weak var descriptionField: UITextField!
+    @IBOutlet var vibeButtons: [UIButton]!
+    @IBOutlet weak var whenControl: UISegmentedControl!
+    @IBOutlet weak var datePicker: UIDatePicker!
+    @IBOutlet weak var dateRow: UIStackView!
+    @IBOutlet weak var whoControl: UISegmentedControl!
+    @IBOutlet weak var submitButton: UIButton!
+
     private var selectedAlbum: AlbumResult?
     private var selectedTracks: [PartyTrack] = []
 
-    private let scrollView = UIScrollView()
-    private let stack = UIStackView()
-    private let coverView = UIImageView()
-    private let albumButton = UIButton(type: .system)
-    private let nameField = UITextField()
-    private let descriptionField = UITextField()
-    private var vibeButtons: [UIButton] = []
-    private let whenControl = UISegmentedControl(items: ["Start Now", "Schedule"])
-    private let datePicker = UIDatePicker()
-    private let dateRow = UIStackView()
-    private let whoControl = UISegmentedControl(items: ["Everyone", "Followers"])
-    private let submitButton = UIButton(type: .system)
-
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Host a Party"
-        navigationItem.largeTitleDisplayMode = .never
-        view.backgroundColor = PartyStyle.cream
-        buildLayout()
-        updateWhen()
-    }
+        // Keep the form above the keyboard
+        scrollBottomConstraint.isActive = false
+        scrollView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor).isActive = true
 
-    private func buildLayout() {
-        scrollView.translatesAutoresizingMaskIntoConstraints = false
-        scrollView.keyboardDismissMode = .interactive
-        view.addSubview(scrollView)
+        datePicker.minimumDate = Date()
+        datePicker.date = Date().addingTimeInterval(3600)
 
-        stack.axis = .vertical
-        stack.spacing = 12
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        scrollView.addSubview(stack)
-
-        NSLayoutConstraint.activate([
-            scrollView.topAnchor.constraint(equalTo: view.topAnchor),
-            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            scrollView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
-            stack.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: 16),
-            stack.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -24),
-            stack.leadingAnchor.constraint(equalTo: scrollView.frameLayoutGuide.leadingAnchor, constant: 20),
-            stack.trailingAnchor.constraint(equalTo: scrollView.frameLayoutGuide.trailingAnchor, constant: -20)
-        ])
-
-        coverView.image = UIImage(systemName: "photo.on.rectangle")
-        coverView.tintColor = PartyStyle.muted
-        coverView.contentMode = .center
-        coverView.backgroundColor = PartyStyle.surface
-        coverView.layer.cornerRadius = 12
-        coverView.clipsToBounds = true
-        coverView.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            coverView.widthAnchor.constraint(equalToConstant: 160),
-            coverView.heightAnchor.constraint(equalToConstant: 160)
-        ])
-        let coverRow = UIStackView(arrangedSubviews: [coverView])
-        coverRow.axis = .vertical
-        coverRow.alignment = .center
-        stack.addArrangedSubview(coverRow)
-
-        stack.addArrangedSubview(sectionLabel("Album Release"))
-        var albumConfig = UIButton.Configuration.tinted()
-        albumConfig.title = "Choose an album release"
-        albumConfig.image = UIImage(systemName: "chevron.right")
-        albumConfig.imagePlacement = .trailing
-        albumConfig.imagePadding = 8
-        albumConfig.baseForegroundColor = PartyStyle.blue
-        albumConfig.titleAlignment = .leading
-        albumButton.configuration = albumConfig
-        albumButton.contentHorizontalAlignment = .leading
-        albumButton.addAction(UIAction { [weak self] _ in self?.openAlbumPicker() }, for: .touchUpInside)
-        stack.addArrangedSubview(albumButton)
-
-        stack.addArrangedSubview(sectionLabel("Party Name"))
-        styleField(nameField, placeholder: "e.g. SOS Release Night")
-        stack.addArrangedSubview(nameField)
-        stack.addArrangedSubview(sectionLabel("Description"))
-        styleField(descriptionField, placeholder: "What's the vibe?")
-        stack.addArrangedSubview(descriptionField)
-
-        stack.addArrangedSubview(sectionLabel("Pick a Vibe"))
-        let vibeStack = UIStackView()
-        vibeStack.spacing = 8
-        vibeStack.translatesAutoresizingMaskIntoConstraints = false
-        for vibe in PartyConfig.vibes {
-            let button = UIButton(configuration: .filled())
-            button.configuration?.title = vibe
-            button.configuration?.cornerStyle = .capsule
-            button.changesSelectionAsPrimaryAction = true
+        // Selected vibes turn blue
+        for button in vibeButtons {
             button.configurationUpdateHandler = { button in
                 button.configuration?.baseBackgroundColor = button.isSelected ? PartyStyle.blue : PartyStyle.surface
                 button.configuration?.baseForegroundColor = button.isSelected ? PartyStyle.onBlue : PartyStyle.ink
             }
-            vibeButtons.append(button)
-            vibeStack.addArrangedSubview(button)
         }
-        let vibeScroll = UIScrollView()
-        vibeScroll.showsHorizontalScrollIndicator = false
-        vibeScroll.addSubview(vibeStack)
-        NSLayoutConstraint.activate([
-            vibeScroll.heightAnchor.constraint(equalToConstant: 36),
-            vibeStack.topAnchor.constraint(equalTo: vibeScroll.contentLayoutGuide.topAnchor),
-            vibeStack.bottomAnchor.constraint(equalTo: vibeScroll.contentLayoutGuide.bottomAnchor),
-            vibeStack.leadingAnchor.constraint(equalTo: vibeScroll.contentLayoutGuide.leadingAnchor),
-            vibeStack.trailingAnchor.constraint(equalTo: vibeScroll.contentLayoutGuide.trailingAnchor),
-            vibeStack.heightAnchor.constraint(equalTo: vibeScroll.frameLayoutGuide.heightAnchor)
-        ])
-        stack.addArrangedSubview(vibeScroll)
-
-        stack.addArrangedSubview(sectionLabel("When"))
-        whenControl.selectedSegmentIndex = 0
-        whenControl.addAction(UIAction { [weak self] _ in self?.updateWhen() }, for: .valueChanged)
-        stack.addArrangedSubview(whenControl)
-
-        datePicker.datePickerMode = .dateAndTime
-        datePicker.preferredDatePickerStyle = .compact
-        datePicker.minimumDate = Date()
-        datePicker.date = Date().addingTimeInterval(3600)
-        let startsLabel = UILabel()
-        startsLabel.text = "Starts"
-        startsLabel.textColor = PartyStyle.ink
-        dateRow.addArrangedSubview(startsLabel)
-        dateRow.addArrangedSubview(datePicker)
-        dateRow.spacing = 12
-        stack.addArrangedSubview(dateRow)
-
-        stack.addArrangedSubview(sectionLabel("Who Can Join"))
-        whoControl.selectedSegmentIndex = 0
-        stack.addArrangedSubview(whoControl)
-
-        var submitConfig = UIButton.Configuration.filled()
-        submitConfig.baseBackgroundColor = PartyStyle.blue
-        submitConfig.baseForegroundColor = PartyStyle.onBlue
-        submitConfig.cornerStyle = .capsule
-        submitConfig.buttonSize = .large
-        submitButton.configuration = submitConfig
-        submitButton.addAction(UIAction { [weak self] _ in self?.submit() }, for: .touchUpInside)
-        stack.setCustomSpacing(24, after: whoControl)
-        stack.addArrangedSubview(submitButton)
-    }
-
-    private func sectionLabel(_ text: String) -> UILabel {
-        let label = UILabel()
-        label.text = text
-        label.font = .preferredFont(forTextStyle: .headline)
-        label.textColor = PartyStyle.ink
-        return label
-    }
-
-    private func styleField(_ field: UITextField, placeholder: String) {
-        field.placeholder = placeholder
-        field.borderStyle = .roundedRect
-        field.backgroundColor = PartyStyle.surface
-        field.returnKeyType = .done
-        field.delegate = self
+        updateWhen()
     }
 
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         textField.resignFirstResponder()
         return true
+    }
+
+    @IBAction func whenChanged(_ sender: Any) {
+        updateWhen()
+    }
+
+    @IBAction func submitTapped(_ sender: Any) {
+        submit()
     }
 
     private func updateWhen() {
@@ -178,12 +62,13 @@ final class HostPartyViewController: UIViewController, UITextFieldDelegate {
         submitButton.configuration?.title = startsNow ? "Start Party" : "Schedule Party"
     }
 
-    private func openAlbumPicker() {
-        let picker = AlbumPickerViewController(style: .insetGrouped)
-        picker.onPick = { [weak self] album, tracks in
-            self?.selectAlbum(album, tracks: tracks)
+    // The album button opens the picker; this tells the picker what to do with the chosen album
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "showAlbumPicker", let picker = segue.destination as? AlbumPickerViewController {
+            picker.onPick = { [weak self] album, tracks in
+                self?.selectAlbum(album, tracks: tracks)
+            }
         }
-        navigationController?.pushViewController(picker, animated: true)
     }
 
     private func selectAlbum(_ album: AlbumResult, tracks: [PartyTrack]) {
@@ -207,8 +92,8 @@ final class HostPartyViewController: UIViewController, UITextFieldDelegate {
         if let url = album.artworkURL {
             Task { [weak self] in
                 guard let image = await ImageLoader.shared.image(for: url) else { return }
-                self?.coverView.contentMode = .scaleAspectFill
-                self?.coverView.image = image
+                self?.coverImageView.contentMode = .scaleAspectFill
+                self?.coverImageView.image = image
             }
         }
     }
@@ -258,10 +143,14 @@ final class HostPartyViewController: UIViewController, UITextFieldDelegate {
     }
 
     private func replaceSelfWithRoom(partyID: String) {
-        guard let nav = navigationController else { return }
+        guard let nav = navigationController,
+              let room = storyboard?.instantiateViewController(withIdentifier: "PartyRoomViewController") as? PartyRoomViewController else {
+            return
+        }
+        room.partyID = partyID
         var controllers = nav.viewControllers
         controllers.removeLast()
-        controllers.append(PartyRoomViewController(partyID: partyID))
+        controllers.append(room)
         nav.setViewControllers(controllers, animated: true)
     }
 }

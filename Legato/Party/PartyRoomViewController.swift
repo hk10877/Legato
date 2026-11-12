@@ -11,7 +11,23 @@ import CoreMedia
 import FirebaseFirestore
 
 final class PartyRoomViewController: UIViewController {
-    private let partyID: String
+    @IBOutlet weak var coverImageView: UIImageView!
+    @IBOutlet weak var songLabel: UILabel!
+    @IBOutlet weak var albumLabel: UILabel!
+    @IBOutlet weak var hostLabel: UILabel!
+    @IBOutlet weak var progressView: UIProgressView!
+    @IBOutlet weak var elapsedLabel: UILabel!
+    @IBOutlet weak var durationLabel: UILabel!
+    @IBOutlet weak var statusLabel: UILabel!
+    @IBOutlet weak var playPauseButton: UIButton!
+    @IBOutlet weak var skipButton: UIButton!
+    @IBOutlet weak var endButton: UIButton!
+    @IBOutlet weak var hostControls: UIStackView!
+    @IBOutlet weak var chatView: PartyChatView!
+    @IBOutlet weak var chatBottomConstraint: NSLayoutConstraint!
+
+    // Set by the screen that opens the room
+    var partyID = ""
     private var party: ListeningParty?
     private var listenerCount = 0
     private var isHost: Bool { party?.hostUid == PartyService.shared.currentUid }
@@ -24,36 +40,20 @@ final class PartyRoomViewController: UIViewController {
     private var countListener: ListenerRegistration?
     private var tickTask: Task<Void, Never>?
 
-    private let coverView = UIImageView()
-    private let songLabel = UILabel()
-    private let albumLabel = UILabel()
-    private let hostLabel = UILabel()
-    private let progressView = UIProgressView(progressViewStyle: .default)
-    private let elapsedLabel = UILabel()
-    private let durationLabel = UILabel()
-    private let statusLabel = UILabel()
-    private let playPauseButton = UIButton(type: .system)
-    private let skipButton = UIButton(type: .system)
-    private let endButton = UIButton(type: .system)
-    private let hostControls = UIStackView()
-    private let chatView = PartyChatView()
-
-    init(partyID: String) {
-        self.partyID = partyID
-        super.init(nibName: nil, bundle: nil)
-        hidesBottomBarWhenPushed = true
-    }
-
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
-
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Party Room"
-        navigationItem.largeTitleDisplayMode = .never
-        view.backgroundColor = PartyStyle.cream
-        buildLayout()
+        // Keep the chat box just above the keyboard
+        chatBottomConstraint.isActive = false
+        chatView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor, constant: -8).isActive = true
+        // Same-width numbers so the time doesn't jiggle while it counts
+        elapsedLabel.font = .monospacedDigitSystemFont(ofSize: 12, weight: .regular)
+        durationLabel.font = .monospacedDigitSystemFont(ofSize: 12, weight: .regular)
+
+        // Firestore crashes on an empty ID, so stop if no party was passed in
+        guard !partyID.isEmpty else {
+            statusLabel.text = "This party no longer exists."
+            return
+        }
 
         try? AVAudioSession.sharedInstance().setCategory(.playback)
         try? AVAudioSession.sharedInstance().setActive(true)
@@ -113,7 +113,7 @@ final class PartyRoomViewController: UIViewController {
         updateHostLabel()
         if let url = party.artworkURL {
             Task { [weak self] in
-                self?.coverView.image = await ImageLoader.shared.image(for: url)
+                self?.coverImageView.image = await ImageLoader.shared.image(for: url)
             }
         }
     }
@@ -236,89 +236,15 @@ final class PartyRoomViewController: UIViewController {
         present(alert, animated: true)
     }
 
-    private func buildLayout() {
-        coverView.contentMode = .scaleAspectFill
-        coverView.clipsToBounds = true
-        coverView.layer.cornerRadius = 12
-        coverView.backgroundColor = PartyStyle.surface
+    @IBAction func playPauseTapped(_ sender: Any) {
+        togglePlayback()
+    }
 
-        songLabel.font = .systemFont(ofSize: 20, weight: .bold)
-        songLabel.textColor = PartyStyle.ink
-        songLabel.numberOfLines = 2
-        albumLabel.font = .preferredFont(forTextStyle: .subheadline)
-        albumLabel.textColor = PartyStyle.muted
-        albumLabel.numberOfLines = 2
-        hostLabel.font = .preferredFont(forTextStyle: .footnote)
-        hostLabel.textColor = PartyStyle.blue
-        statusLabel.font = .preferredFont(forTextStyle: .subheadline)
-        statusLabel.textColor = PartyStyle.ink
+    @IBAction func skipTapped(_ sender: Any) {
+        skipTrack()
+    }
 
-        let infoStack = UIStackView(arrangedSubviews: [songLabel, albumLabel, hostLabel])
-        infoStack.axis = .vertical
-        infoStack.spacing = 4
-
-        let headerRow = UIStackView(arrangedSubviews: [coverView, infoStack])
-        headerRow.spacing = 16
-        headerRow.alignment = .center
-
-        progressView.progressTintColor = PartyStyle.blue
-        for label in [elapsedLabel, durationLabel] {
-            label.font = .monospacedDigitSystemFont(ofSize: 12, weight: .regular)
-            label.textColor = PartyStyle.muted
-        }
-        durationLabel.textAlignment = .right
-        let timeRow = UIStackView(arrangedSubviews: [elapsedLabel, durationLabel])
-        timeRow.distribution = .fillEqually
-
-        var playConfig = UIButton.Configuration.filled()
-        playConfig.image = UIImage(systemName: "pause.fill")
-        playConfig.baseBackgroundColor = PartyStyle.blue
-        playConfig.baseForegroundColor = PartyStyle.onBlue
-        playConfig.cornerStyle = .capsule
-        playPauseButton.configuration = playConfig
-        playPauseButton.addAction(UIAction { [weak self] _ in self?.togglePlayback() }, for: .touchUpInside)
-
-        var skipConfig = UIButton.Configuration.tinted()
-        skipConfig.image = UIImage(systemName: "forward.fill")
-        skipConfig.baseForegroundColor = PartyStyle.blue
-        skipConfig.cornerStyle = .capsule
-        skipButton.configuration = skipConfig
-        skipButton.addAction(UIAction { [weak self] _ in self?.skipTrack() }, for: .touchUpInside)
-
-        var endConfig = UIButton.Configuration.plain()
-        endConfig.title = "End Party"
-        endConfig.baseForegroundColor = .systemRed
-        endButton.configuration = endConfig
-        endButton.addAction(UIAction { [weak self] _ in self?.confirmEndParty() }, for: .touchUpInside)
-
-        hostControls.addArrangedSubview(playPauseButton)
-        hostControls.addArrangedSubview(skipButton)
-        hostControls.addArrangedSubview(endButton)
-        hostControls.spacing = 12
-        hostControls.distribution = .fillEqually
-        hostControls.isHidden = true
-
-        let topStack = UIStackView(arrangedSubviews: [headerRow, progressView, timeRow, statusLabel, hostControls])
-        topStack.axis = .vertical
-        topStack.spacing = 10
-        topStack.setCustomSpacing(4, after: progressView)
-        topStack.translatesAutoresizingMaskIntoConstraints = false
-        chatView.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(topStack)
-        view.addSubview(chatView)
-
-        NSLayoutConstraint.activate([
-            coverView.widthAnchor.constraint(equalToConstant: 110),
-            coverView.heightAnchor.constraint(equalToConstant: 110),
-
-            topStack.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 12),
-            topStack.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
-            topStack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
-
-            chatView.topAnchor.constraint(equalTo: topStack.bottomAnchor, constant: 16),
-            chatView.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
-            chatView.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
-            chatView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor, constant: -8)
-        ])
+    @IBAction func endTapped(_ sender: Any) {
+        confirmEndParty()
     }
 }

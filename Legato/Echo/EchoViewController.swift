@@ -7,10 +7,11 @@ class EchoVenuePin: MKPointAnnotation {
 
 class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapViewDelegate {
 
+    @IBOutlet weak var mapView: MKMapView!
+    @IBOutlet weak var radiusControl: UISegmentedControl!
+    @IBOutlet weak var introStackView: UIStackView!
+
     let locManager = CLLocationManager()
-    let mapView = MKMapView()
-    let introView = UIStackView()
-    let radiusPicker = UISegmentedControl(items: ["10 mi", "25 mi", "50 mi", "100 mi"])
     let radiusOptions = [10, 25, 50, 100]
     var here: CLLocation?
     // Austin, used only if the real location can't be found
@@ -18,94 +19,26 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = UIColor(named: "LegatoCream")
-        // No title, so the map fills the whole screen
-        navigationItem.title = nil
-        navigationItem.largeTitleDisplayMode = .never
-        buildMap()
-        buildIntro()
+        radiusControl.selectedSegmentIndex = radiusOptions.firstIndex(of: EchoService.radiusMiles) ?? 1
+        radiusControl.setTitleTextAttributes([.foregroundColor: UIColor.white], for: .selected)
         locManager.delegate = self
         locationManagerDidChangeAuthorization(locManager)
-        // Chat bubble button that opens your Echo matches
-        navigationItem.rightBarButtonItem = UIBarButtonItem(image: UIImage(systemName: "bubble.left.and.bubble.right"),
-                                                            primaryAction: UIAction { _ in self.showMatches() })
     }
 
-    func showMatches() {
-        let storyboard = UIStoryboard(name: "EchoChat", bundle: nil)
-        let matches = storyboard.instantiateViewController(withIdentifier: "EchoMatchesViewController")
-        navigationController?.pushViewController(matches, animated: true)
-    }
-
-    func buildIntro() {
-        let globe = UIImageView(image: UIImage(systemName: "globe.americas.fill"))
-        globe.tintColor = UIColor(named: "LegatoBlue")
-        globe.contentMode = .scaleAspectFit
-        globe.heightAnchor.constraint(equalToConstant: 160).isActive = true
-
-        let title = UILabel()
-        title.text = "Find shows near you"
-        title.font = .boldSystemFont(ofSize: 28)
-        title.textColor = UIColor(named: "LegatoInk")
-        title.textAlignment = .center
-
-        let body = UILabel()
-        body.text = "We use your location to show concerts and buddies nearby."
-        body.textColor = UIColor(named: "LegatoMuted")
-        body.textAlignment = .center
-        body.numberOfLines = 0
-
-        let allow = echoButton("Allow While Using App", filled: true) {
-            if self.locManager.authorizationStatus == .notDetermined {
-                self.locManager.requestWhenInUseAuthorization()
-            } else {
-                UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!)
-            }
+    @IBAction func allowTapped(_ sender: Any) {
+        if locManager.authorizationStatus == .notDetermined {
+            locManager.requestWhenInUseAuthorization()
+        } else if let url = URL(string: UIApplication.openSettingsURLString) {
+            UIApplication.shared.open(url)
         }
-        let notNow = echoButton("Not Now", filled: false) {
-            self.tabBarController?.selectedIndex = 0
-        }
-
-        [globe, title, body, allow, notNow].forEach { introView.addArrangedSubview($0) }
-        introView.axis = .vertical
-        introView.spacing = 16
-        introView.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(introView)
-        NSLayoutConstraint.activate([
-            introView.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
-            introView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 32),
-            introView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -32)
-        ])
     }
 
-    func buildMap() {
-        mapView.delegate = self
-        mapView.showsUserLocation = true
-        mapView.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(mapView)
-        NSLayoutConstraint.activate([
-            mapView.topAnchor.constraint(equalTo: view.topAnchor),
-            mapView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            mapView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            mapView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
-        ])
-
-        radiusPicker.selectedSegmentIndex = radiusOptions.firstIndex(of: EchoService.radiusMiles) ?? 1
-        radiusPicker.backgroundColor = .systemBackground
-        radiusPicker.selectedSegmentTintColor = UIColor(named: "LegatoBlue")
-        radiusPicker.setTitleTextAttributes([.foregroundColor: UIColor.white], for: .selected)
-        radiusPicker.addTarget(self, action: #selector(radiusChanged), for: .valueChanged)
-        radiusPicker.translatesAutoresizingMaskIntoConstraints = false
-        mapView.addSubview(radiusPicker)
-        NSLayoutConstraint.activate([
-            radiusPicker.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
-            radiusPicker.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            radiusPicker.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20)
-        ])
+    @IBAction func notNowTapped(_ sender: Any) {
+        tabBarController?.selectedIndex = 0
     }
 
-    @objc func radiusChanged() {
-        EchoService.radiusMiles = radiusOptions[radiusPicker.selectedSegmentIndex]
+    @IBAction func radiusChanged(_ sender: Any) {
+        EchoService.radiusMiles = radiusOptions[radiusControl.selectedSegmentIndex]
         loadConcerts()
     }
 
@@ -131,8 +64,9 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
 
     func locationManagerDidChangeAuthorization(_ m: CLLocationManager) {
         let allowed = m.authorizationStatus == .authorizedWhenInUse || m.authorizationStatus == .authorizedAlways
-        introView.isHidden = allowed
+        introStackView.isHidden = allowed
         mapView.isHidden = !allowed
+        radiusControl.isHidden = !allowed
         // Concerts load once the real location arrives, so an old search can't replace a newer one
         if allowed { m.requestLocation() }
     }
@@ -214,25 +148,20 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         ask.addAction(UIAlertAction(title: "Let's Go", style: .default) { _ in
             EchoService.setOptIn(true)
             EchoService.markGoing(c, from: here)
-            self.navigationController?.pushViewController(BuddySwipeViewController(concert: c, location: here), animated: true)
+            self.performSegue(withIdentifier: "showBuddy", sender: c)
         })
         present(ask, animated: true)
     }
-}
 
-func echoButton(_ title: String, filled: Bool, action: @escaping () -> Void) -> UIButton {
-    var config: UIButton.Configuration = filled ? .filled() : .plain()
-    config.title = title
-    config.cornerStyle = .capsule
-    config.baseBackgroundColor = UIColor(named: "LegatoBlue")
-    config.baseForegroundColor = filled ? .white : UIColor(named: "LegatoBlue")
-    if !filled {
-        config.background.strokeColor = UIColor(named: "LegatoBlue")
-        config.background.strokeWidth = 2
+    // Hands the concert and location to the Find a Buddy screen
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "showBuddy",
+           let buddyScreen = segue.destination as? BuddySwipeViewController,
+           let concert = sender as? EchoConcert {
+            buddyScreen.concert = concert
+            buddyScreen.location = here ?? fallbackLocation
+        }
     }
-    let button = UIButton(configuration: config, primaryAction: UIAction { _ in action() })
-    button.heightAnchor.constraint(equalToConstant: 52).isActive = true
-    return button
 }
 
 extension UIViewController {

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Par-Nav-001">
-    <device id="retina6_9" orientation="portrait" appearance="light"/>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Par-Nav-001">
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -14,7 +14,7 @@
                 <navigationController id="Par-Nav-001" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Party" image="headphones" catalog="system" id="Par-001-rap"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="Par-002-rap">
-                        <rect key="frame" x="0.0" y="62" width="440" height="106"/>
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
@@ -30,22 +30,700 @@
             <objects>
                 <viewController id="Par-VC-001" customClass="PartyListViewController" customModule="Legato" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Par-006-rap">
-                        <rect key="frame" x="0.0" y="0.0" width="440" height="956"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Par-011-hdr">
+                                <rect key="frame" x="16" y="163" width="361" height="32"/>
+                                <subviews>
+                                    <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Par-012-bnr">
+                                        <rect key="frame" x="0.0" y="0.0" width="361" height="0.0"/>
+                                        <state key="normal" title="Party starts soon" image="bell.fill" catalog="system"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="bell.fill" catalog="system" title="Party starts soon" imagePadding="8" cornerStyle="large">
+                                            <color key="baseForegroundColor" name="LegatoInk"/>
+                                            <color key="baseBackgroundColor" name="LegatoYellow"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="bannerTapped:" destination="Par-VC-001" eventType="touchUpInside" id="Par-013-bnr"/>
+                                        </connections>
+                                    </button>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Par-014-tab">
+                                        <rect key="frame" x="0.0" y="0.0" width="361" height="32"/>
+                                        <segments>
+                                            <segment title="For You"/>
+                                            <segment title="Following"/>
+                                            <segment title="My Parties"/>
+                                        </segments>
+                                        <color key="selectedSegmentTintColor" name="LegatoBlue"/>
+                                        <connections>
+                                            <action selector="tabChanged:" destination="Par-VC-001" eventType="valueChanged" id="Par-015-tab"/>
+                                        </connections>
+                                    </segmentedControl>
+                                </subviews>
+                            </stackView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No parties yet." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-016-emp">
+                                <rect key="frame" x="16" y="512" width="361" height="21"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                <color key="textColor" name="LegatoMuted"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Par-017-tbl">
+                                <rect key="frame" x="0.0" y="199" width="393" height="653"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="PartyCell" id="Par-018-pc" customClass="PartyCell" customModule="Legato" customModuleProvider="target">
+                                        <rect key="frame" x="20" y="55.333332061767578" width="353" height="78"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Par-018-pc" id="Par-019-pc">
+                                            <rect key="frame" x="0.0" y="0.0" width="353" height="78"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Par-020-pc">
+                                                    <rect key="frame" x="20" y="11" width="313" height="56"/>
+                                                    <subviews>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="Par-021-pc">
+                                                            <rect key="frame" x="0.0" y="0.0" width="56" height="56"/>
+                                                            <color key="backgroundColor" name="LegatoCream"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="56" id="Par-022-pc"/>
+                                                                <constraint firstAttribute="height" constant="56" id="Par-023-pc"/>
+                                                            </constraints>
+                                                            <userDefinedRuntimeAttributes>
+                                                                <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                    <integer key="value" value="8"/>
+                                                                </userDefinedRuntimeAttribute>
+                                                            </userDefinedRuntimeAttributes>
+                                                        </imageView>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="Par-024-pc">
+                                                            <rect key="frame" x="68" y="3" width="189" height="50"/>
+                                                            <subviews>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Party Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-025-pc">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="189" height="20.333333333333332"/>
+                                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                                    <color key="textColor" name="LegatoInk"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Album · Artist" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-026-pc">
+                                                                    <rect key="frame" x="0.0" y="22.333333333333332" width="189" height="18"/>
+                                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                                                    <color key="textColor" name="LegatoMuted"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hosted by @host" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-027-pc">
+                                                                    <rect key="frame" x="0.0" y="42.333333333333336" width="189" height="7.6666666666666643"/>
+                                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                                    <color key="textColor" name="LegatoBlue"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                            </subviews>
+                                                        </stackView>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Par-028-pc">
+                                                            <rect key="frame" x="269" y="11" width="44" height="34"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="44" id="Par-029-pc"/>
+                                                            </constraints>
+                                                            <color key="tintColor" name="LegatoBlue"/>
+                                                            <state key="normal" image="calendar.badge.plus" catalog="system"/>
+                                                            <connections>
+                                                                <action selector="calendarTapped:" destination="Par-018-pc" eventType="touchUpInside" id="Par-030-pc"/>
+                                                            </connections>
+                                                        </button>
+                                                    </subviews>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="Par-020-pc" firstAttribute="top" secondItem="Par-019-pc" secondAttribute="topMargin" id="Par-031-pc"/>
+                                                <constraint firstAttribute="bottomMargin" secondItem="Par-020-pc" secondAttribute="bottom" id="Par-032-pc"/>
+                                                <constraint firstItem="Par-020-pc" firstAttribute="leading" secondItem="Par-019-pc" secondAttribute="leadingMargin" id="Par-033-pc"/>
+                                                <constraint firstAttribute="trailingMargin" secondItem="Par-020-pc" secondAttribute="trailing" id="Par-034-pc"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <color key="backgroundColor" name="LegatoSurface"/>
+                                        <connections>
+                                            <outlet property="calendarButton" destination="Par-028-pc" id="Par-035-pc"/>
+                                            <outlet property="coverImageView" destination="Par-021-pc" id="Par-036-pc"/>
+                                            <outlet property="detailLabel" destination="Par-027-pc" id="Par-037-pc"/>
+                                            <outlet property="subtitleLabel" destination="Par-026-pc" id="Par-038-pc"/>
+                                            <outlet property="titleLabel" destination="Par-025-pc" id="Par-039-pc"/>
+                                        </connections>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="BasicCell" id="Par-040-bc">
+                                        <rect key="frame" x="20" y="133.33333206176758" width="353" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Par-040-bc" id="Par-041-bc">
+                                            <rect key="frame" x="0.0" y="0.0" width="353" height="44"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </tableViewCellContentView>
+                                        <color key="backgroundColor" name="LegatoSurface"/>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="Par-VC-001" id="Par-042-tbl"/>
+                                    <outlet property="delegate" destination="Par-VC-001" id="Par-043-tbl"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="Par-007-rap"/>
                         <color key="backgroundColor" name="LegatoCream"/>
+                        <constraints>
+                            <constraint firstItem="Par-011-hdr" firstAttribute="top" secondItem="Par-007-rap" secondAttribute="top" constant="8" id="Par-044-con"/>
+                            <constraint firstItem="Par-011-hdr" firstAttribute="leading" secondItem="Par-006-rap" secondAttribute="leadingMargin" id="Par-045-con"/>
+                            <constraint firstAttribute="trailingMargin" secondItem="Par-011-hdr" secondAttribute="trailing" id="Par-046-con"/>
+                            <constraint firstItem="Par-017-tbl" firstAttribute="top" secondItem="Par-011-hdr" secondAttribute="bottom" constant="4" id="Par-047-con"/>
+                            <constraint firstItem="Par-017-tbl" firstAttribute="leading" secondItem="Par-006-rap" secondAttribute="leading" id="Par-048-con"/>
+                            <constraint firstAttribute="trailing" secondItem="Par-017-tbl" secondAttribute="trailing" id="Par-049-con"/>
+                            <constraint firstAttribute="bottom" secondItem="Par-017-tbl" secondAttribute="bottom" id="Par-050-con"/>
+                            <constraint firstItem="Par-016-emp" firstAttribute="centerY" secondItem="Par-017-tbl" secondAttribute="centerY" id="Par-051-con"/>
+                            <constraint firstItem="Par-016-emp" firstAttribute="leading" secondItem="Par-006-rap" secondAttribute="leadingMargin" id="Par-052-con"/>
+                            <constraint firstAttribute="trailingMargin" secondItem="Par-016-emp" secondAttribute="trailing" id="Par-053-con"/>
+                        </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Listening Party" id="Par-008-rap"/>
+                    <navigationItem key="navigationItem" title="Listening Party" id="Par-008-rap">
+                        <barButtonItem key="rightBarButtonItem" title="+ Host a party" id="Par-054-hst">
+                            <connections>
+                                <segue destination="Par-VC-002" kind="show" identifier="showHost" id="Par-055-hst"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="bannerButton" destination="Par-012-bnr" id="Par-056-out"/>
+                        <outlet property="emptyLabel" destination="Par-016-emp" id="Par-057-out"/>
+                        <outlet property="tabControl" destination="Par-014-tab" id="Par-058-out"/>
+                        <outlet property="tableView" destination="Par-017-tbl" id="Par-059-out"/>
+                        <segue destination="Par-VC-004" kind="show" identifier="showRoom" id="Par-060-seg"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Par-010-rap" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="146" y="0.0"/>
         </scene>
+        <!--Host a Party-->
+        <scene sceneID="Par-061-hst">
+            <objects>
+                <viewController id="Par-VC-002" customClass="HostPartyViewController" customModule="Legato" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Par-062-hst">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" keyboardDismissMode="interactive" translatesAutoresizingMaskIntoConstraints="NO" id="Par-063-hst">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="818"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Par-064-hst">
+                                        <rect key="frame" x="20" y="16" width="353" height="700"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Par-065-hst">
+                                                <rect key="frame" x="0.0" y="0.0" width="353" height="160"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" image="photo.on.rectangle" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Par-066-hst">
+                                                        <rect key="frame" x="96.5" y="0.0" width="160" height="160"/>
+                                                        <color key="backgroundColor" name="LegatoSurface"/>
+                                                        <color key="tintColor" name="LegatoMuted"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="160" id="Par-067-hst"/>
+                                                            <constraint firstAttribute="height" constant="160" id="Par-068-hst"/>
+                                                        </constraints>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="12"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                    </imageView>
+                                                </subviews>
+                                            </stackView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Album Release" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-069-hst">
+                                                <rect key="frame" x="0.0" y="172" width="353" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                <color key="textColor" name="LegatoInk"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Par-070-hst">
+                                                <rect key="frame" x="0.0" y="204.33333333333334" width="353" height="34.333333333333343"/>
+                                                <state key="normal" title="Choose an album release" image="chevron.right" catalog="system"/>
+                                                <buttonConfiguration key="configuration" style="tinted" image="chevron.right" catalog="system" imagePlacement="trailing" title="Choose an album release" imagePadding="8" titleAlignment="leading">
+                                                    <color key="baseForegroundColor" name="LegatoBlue"/>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <segue destination="Par-VC-003" kind="show" identifier="showAlbumPicker" id="Par-071-hst"/>
+                                                </connections>
+                                            </button>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Party Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-072-hst">
+                                                <rect key="frame" x="0.0" y="250.66666666666666" width="353" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                <color key="textColor" name="LegatoInk"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="e.g. SOS Release Night" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Par-073-hst">
+                                                <rect key="frame" x="0.0" y="283" width="353" height="34"/>
+                                                <color key="backgroundColor" name="LegatoSurface"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <textInputTraits key="textInputTraits" returnKeyType="done"/>
+                                                <connections>
+                                                    <outlet property="delegate" destination="Par-VC-002" id="Par-074-hst"/>
+                                                </connections>
+                                            </textField>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Description" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-075-hst">
+                                                <rect key="frame" x="0.0" y="329" width="353" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                <color key="textColor" name="LegatoInk"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="What's the vibe?" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Par-076-hst">
+                                                <rect key="frame" x="0.0" y="361.33333333333331" width="353" height="34"/>
+                                                <color key="backgroundColor" name="LegatoSurface"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <textInputTraits key="textInputTraits" returnKeyType="done"/>
+                                                <connections>
+                                                    <outlet property="delegate" destination="Par-VC-002" id="Par-077-hst"/>
+                                                </connections>
+                                            </textField>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Pick a Vibe" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-078-hst">
+                                                <rect key="frame" x="0.0" y="407.33333333333331" width="353" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                <color key="textColor" name="LegatoInk"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-079-vib">
+                                                <rect key="frame" x="0.0" y="439.66666666666669" width="353" height="36"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Par-080-vib">
+                                                        <rect key="frame" x="0.0" y="0.0" width="420" height="36"/>
+                                                        <subviews>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" changesSelectionAsPrimaryAction="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Par-081-vib">
+                                                                <rect key="frame" x="0.0" y="0.0" width="70" height="36"/>
+                                                                <state key="normal" title="Chill"/>
+                                                                <buttonConfiguration key="configuration" style="filled" title="Chill" cornerStyle="capsule"/>
+                                                            </button>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" changesSelectionAsPrimaryAction="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Par-082-vib">
+                                                                <rect key="frame" x="78" y="0.0" width="74" height="36"/>
+                                                                <state key="normal" title="Study"/>
+                                                                <buttonConfiguration key="configuration" style="filled" title="Study" cornerStyle="capsule"/>
+                                                            </button>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" changesSelectionAsPrimaryAction="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Par-083-vib">
+                                                                <rect key="frame" x="160" y="0.0" width="70" height="36"/>
+                                                                <state key="normal" title="Hype"/>
+                                                                <buttonConfiguration key="configuration" style="filled" title="Hype" cornerStyle="capsule"/>
+                                                            </button>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" changesSelectionAsPrimaryAction="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Par-084-vib">
+                                                                <rect key="frame" x="238" y="0.0" width="90" height="36"/>
+                                                                <state key="normal" title="Discover"/>
+                                                                <buttonConfiguration key="configuration" style="filled" title="Discover" cornerStyle="capsule"/>
+                                                            </button>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" changesSelectionAsPrimaryAction="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Par-085-vib">
+                                                                <rect key="frame" x="336" y="0.0" width="100" height="36"/>
+                                                                <state key="normal" title="Late Night"/>
+                                                                <buttonConfiguration key="configuration" style="filled" title="Late Night" cornerStyle="capsule"/>
+                                                            </button>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="36" id="Par-086-vib"/>
+                                                    <constraint firstItem="Par-080-vib" firstAttribute="top" secondItem="Par-087-vib" secondAttribute="top" id="Par-089-vib"/>
+                                                    <constraint firstItem="Par-080-vib" firstAttribute="bottom" secondItem="Par-087-vib" secondAttribute="bottom" id="Par-090-vib"/>
+                                                    <constraint firstItem="Par-080-vib" firstAttribute="leading" secondItem="Par-087-vib" secondAttribute="leading" id="Par-091-vib"/>
+                                                    <constraint firstItem="Par-080-vib" firstAttribute="trailing" secondItem="Par-087-vib" secondAttribute="trailing" id="Par-092-vib"/>
+                                                    <constraint firstItem="Par-080-vib" firstAttribute="height" secondItem="Par-088-vib" secondAttribute="height" id="Par-093-vib"/>
+                                                </constraints>
+                                                <viewLayoutGuide key="contentLayoutGuide" id="Par-087-vib"/>
+                                                <viewLayoutGuide key="frameLayoutGuide" id="Par-088-vib"/>
+                                            </scrollView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="When" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-094-hst">
+                                                <rect key="frame" x="0.0" y="487.66666666666669" width="353" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                <color key="textColor" name="LegatoInk"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Par-095-hst">
+                                                <rect key="frame" x="0.0" y="520" width="353" height="32"/>
+                                                <segments>
+                                                    <segment title="Start Now"/>
+                                                    <segment title="Schedule"/>
+                                                </segments>
+                                                <connections>
+                                                    <action selector="whenChanged:" destination="Par-VC-002" eventType="valueChanged" id="Par-096-hst"/>
+                                                </connections>
+                                            </segmentedControl>
+                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Par-097-hst">
+                                                <rect key="frame" x="0.0" y="563" width="353" height="35"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Starts" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-098-hst">
+                                                        <rect key="frame" x="0.0" y="0.0" width="46" height="35"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                        <color key="textColor" name="LegatoInk"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <datePicker contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" datePickerMode="dateAndTime" style="compact" translatesAutoresizingMaskIntoConstraints="NO" id="Par-099-hst">
+                                                        <rect key="frame" x="58" y="0.0" width="295" height="35"/>
+                                                    </datePicker>
+                                                </subviews>
+                                            </stackView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Who Can Join" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-100-hst">
+                                                <rect key="frame" x="0.0" y="610" width="353" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                <color key="textColor" name="LegatoInk"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="Par-101-hst">
+                                                <rect key="frame" x="0.0" y="642.33333333333337" width="353" height="106"/>
+                                                <subviews>
+                                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Par-102-hst">
+                                                        <rect key="frame" x="0.0" y="0.0" width="353" height="32"/>
+                                                        <segments>
+                                                            <segment title="Everyone"/>
+                                                            <segment title="Followers"/>
+                                                        </segments>
+                                                    </segmentedControl>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Par-103-hst">
+                                                        <rect key="frame" x="0.0" y="55" width="353" height="51"/>
+                                                        <state key="normal" title="Start Party"/>
+                                                        <buttonConfiguration key="configuration" style="filled" title="Start Party" cornerStyle="capsule" buttonSize="large">
+                                                            <color key="baseForegroundColor" name="LegatoOnBlue"/>
+                                                            <color key="baseBackgroundColor" name="LegatoBlue"/>
+                                                        </buttonConfiguration>
+                                                        <connections>
+                                                            <action selector="submitTapped:" destination="Par-VC-002" eventType="touchUpInside" id="Par-104-hst"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="Par-064-hst" firstAttribute="top" secondItem="Par-105-hst" secondAttribute="top" constant="16" id="Par-107-hst"/>
+                                    <constraint firstItem="Par-105-hst" firstAttribute="bottom" secondItem="Par-064-hst" secondAttribute="bottom" constant="24" id="Par-108-hst"/>
+                                    <constraint firstItem="Par-064-hst" firstAttribute="leading" secondItem="Par-105-hst" secondAttribute="leading" constant="20" id="Par-109-hst"/>
+                                    <constraint firstItem="Par-105-hst" firstAttribute="trailing" secondItem="Par-064-hst" secondAttribute="trailing" constant="20" id="Par-110-hst"/>
+                                    <constraint firstItem="Par-064-hst" firstAttribute="width" secondItem="Par-106-hst" secondAttribute="width" constant="-40" id="Par-111-hst"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="Par-105-hst"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="Par-106-hst"/>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Par-112-hst"/>
+                        <color key="backgroundColor" name="LegatoCream"/>
+                        <constraints>
+                            <constraint firstItem="Par-063-hst" firstAttribute="top" secondItem="Par-062-hst" secondAttribute="top" id="Par-113-hst"/>
+                            <constraint firstItem="Par-063-hst" firstAttribute="leading" secondItem="Par-062-hst" secondAttribute="leading" id="Par-114-hst"/>
+                            <constraint firstAttribute="trailing" secondItem="Par-063-hst" secondAttribute="trailing" id="Par-115-hst"/>
+                            <constraint firstItem="Par-112-hst" firstAttribute="bottom" secondItem="Par-063-hst" secondAttribute="bottom" id="Par-116-hst"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Host a Party" largeTitleDisplayMode="never" id="Par-117-hst"/>
+                    <connections>
+                        <outlet property="albumButton" destination="Par-070-hst" id="Par-118-out"/>
+                        <outlet property="coverImageView" destination="Par-066-hst" id="Par-119-out"/>
+                        <outlet property="datePicker" destination="Par-099-hst" id="Par-120-out"/>
+                        <outlet property="dateRow" destination="Par-097-hst" id="Par-121-out"/>
+                        <outlet property="descriptionField" destination="Par-076-hst" id="Par-122-out"/>
+                        <outlet property="nameField" destination="Par-073-hst" id="Par-123-out"/>
+                        <outlet property="scrollBottomConstraint" destination="Par-116-hst" id="Par-124-out"/>
+                        <outlet property="scrollView" destination="Par-063-hst" id="Par-125-out"/>
+                        <outlet property="submitButton" destination="Par-103-hst" id="Par-126-out"/>
+                        <outlet property="whenControl" destination="Par-095-hst" id="Par-127-out"/>
+                        <outlet property="whoControl" destination="Par-102-hst" id="Par-128-out"/>
+                        <outletCollection property="vibeButtons" destination="Par-081-vib" collectionClass="NSMutableArray" id="Par-129-out"/>
+                        <outletCollection property="vibeButtons" destination="Par-082-vib" collectionClass="NSMutableArray" id="Par-130-out"/>
+                        <outletCollection property="vibeButtons" destination="Par-083-vib" collectionClass="NSMutableArray" id="Par-131-out"/>
+                        <outletCollection property="vibeButtons" destination="Par-084-vib" collectionClass="NSMutableArray" id="Par-132-out"/>
+                        <outletCollection property="vibeButtons" destination="Par-085-vib" collectionClass="NSMutableArray" id="Par-133-out"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Par-134-hst" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="812" y="0.0"/>
+        </scene>
+        <!--Choose a Release-->
+        <scene sceneID="Par-135-alb">
+            <objects>
+                <tableViewController id="Par-VC-003" customClass="AlbumPickerViewController" customModule="Legato" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="Par-136-alb">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" name="LegatoCream"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="AlbumCell" id="Par-137-alb">
+                                <rect key="frame" x="20" y="55.333332061767578" width="353" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Par-137-alb" id="Par-138-alb">
+                                    <rect key="frame" x="0.0" y="0.0" width="353" height="44"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                                <color key="backgroundColor" name="LegatoSurface"/>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="Par-VC-003" id="Par-139-alb"/>
+                            <outlet property="delegate" destination="Par-VC-003" id="Par-140-alb"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Choose a Release" largeTitleDisplayMode="never" id="Par-141-alb"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Par-142-alb" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1478" y="0.0"/>
+        </scene>
+        <!--Party Room-->
+        <scene sceneID="Par-143-rom">
+            <objects>
+                <viewController storyboardIdentifier="PartyRoomViewController" hidesBottomBarWhenPushed="YES" id="Par-VC-004" customClass="PartyRoomViewController" customModule="Legato" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Par-144-rom">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Par-145-rom">
+                                <rect key="frame" x="16" y="115" width="361" height="250"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Par-146-rom">
+                                        <rect key="frame" x="0.0" y="0.0" width="361" height="110"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="Par-147-rom">
+                                                <rect key="frame" x="0.0" y="0.0" width="110" height="110"/>
+                                                <color key="backgroundColor" name="LegatoSurface"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="110" id="Par-148-rom"/>
+                                                    <constraint firstAttribute="height" constant="110" id="Par-149-rom"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="12"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </imageView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Par-150-rom">
+                                                <rect key="frame" x="126" y="25" width="235" height="60"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Loading party…" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-151-rom">
+                                                        <rect key="frame" x="0.0" y="0.0" width="235" height="24"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                                        <color key="textColor" name="LegatoInk"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" " textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-152-rom">
+                                                        <rect key="frame" x="0.0" y="28" width="235" height="18"/>
+                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                                        <color key="textColor" name="LegatoMuted"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" " textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-153-rom">
+                                                        <rect key="frame" x="0.0" y="50" width="235" height="10"/>
+                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                                        <color key="textColor" name="LegatoBlue"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Par-154-rom">
+                                        <rect key="frame" x="0.0" y="120" width="361" height="22"/>
+                                        <subviews>
+                                            <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Par-155-rom">
+                                                <rect key="frame" x="0.0" y="0.0" width="361" height="4"/>
+                                                <color key="progressTintColor" name="LegatoBlue"/>
+                                            </progressView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="Par-156-rom">
+                                                <rect key="frame" x="0.0" y="8" width="361" height="14.333333333333334"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0:00" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-157-rom">
+                                                        <rect key="frame" x="0.0" y="0.0" width="180.5" height="14.333333333333334"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                        <color key="textColor" name="LegatoMuted"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0:00" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-158-rom">
+                                                        <rect key="frame" x="180.5" y="0.0" width="180.5" height="14.333333333333334"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                        <color key="textColor" name="LegatoMuted"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" " textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-159-rom">
+                                        <rect key="frame" x="0.0" y="152" width="361" height="18"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                        <color key="textColor" name="LegatoInk"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Par-160-rom">
+                                        <rect key="frame" x="0.0" y="180" width="361" height="34.333333333333336"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Par-161-rom">
+                                                <rect key="frame" x="0.0" y="0.0" width="112.33333333333333" height="34.333333333333336"/>
+                                                <state key="normal" image="pause.fill" catalog="system"/>
+                                                <buttonConfiguration key="configuration" style="filled" image="pause.fill" catalog="system" cornerStyle="capsule">
+                                                    <color key="baseForegroundColor" name="LegatoOnBlue"/>
+                                                    <color key="baseBackgroundColor" name="LegatoBlue"/>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="playPauseTapped:" destination="Par-VC-004" eventType="touchUpInside" id="Par-162-rom"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Par-163-rom">
+                                                <rect key="frame" x="124.33333333333334" y="0.0" width="112.33333333333334" height="34.333333333333336"/>
+                                                <state key="normal" image="forward.fill" catalog="system"/>
+                                                <buttonConfiguration key="configuration" style="tinted" image="forward.fill" catalog="system" cornerStyle="capsule">
+                                                    <color key="baseForegroundColor" name="LegatoBlue"/>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="skipTapped:" destination="Par-VC-004" eventType="touchUpInside" id="Par-164-rom"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Par-165-rom">
+                                                <rect key="frame" x="248.66666666666666" y="0.0" width="112.33333333333334" height="34.333333333333336"/>
+                                                <state key="normal" title="End Party"/>
+                                                <buttonConfiguration key="configuration" style="plain" title="End Party">
+                                                    <color key="baseForegroundColor" systemColor="systemRedColor"/>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="endTapped:" destination="Par-VC-004" eventType="touchUpInside" id="Par-166-rom"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                            </stackView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Par-167-cht" customClass="PartyChatView" customModule="Legato" customModuleProvider="target">
+                                <rect key="frame" x="16" y="381" width="361" height="429"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Par-168-cht">
+                                        <rect key="frame" x="12" y="12" width="337" height="405"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="1000" text="💬 Live Chat" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-169-cht">
+                                                <rect key="frame" x="0.0" y="0.0" width="337" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                <color key="textColor" name="LegatoInk"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <tableView clipsSubviews="YES" contentMode="scaleToFill" verticalHuggingPriority="1" verticalCompressionResistancePriority="1" alwaysBounceVertical="YES" keyboardDismissMode="interactive" dataMode="prototypes" style="plain" separatorStyle="none" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Par-170-cht">
+                                                <rect key="frame" x="0.0" y="28.333333333333314" width="337" height="334.66666666666669"/>
+                                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <prototypes>
+                                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="ChatCell" id="Par-171-cht">
+                                                        <rect key="frame" x="0.0" y="50" width="337" height="44"/>
+                                                        <autoresizingMask key="autoresizingMask"/>
+                                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Par-171-cht" id="Par-172-cht">
+                                                            <rect key="frame" x="0.0" y="0.0" width="337" height="44"/>
+                                                            <autoresizingMask key="autoresizingMask"/>
+                                                        </tableViewCellContentView>
+                                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    </tableViewCell>
+                                                </prototypes>
+                                                <connections>
+                                                    <outlet property="dataSource" destination="Par-167-cht" id="Par-173-cht"/>
+                                                </connections>
+                                            </tableView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Par-174-cht">
+                                                <rect key="frame" x="0.0" y="371" width="337" height="34"/>
+                                                <subviews>
+                                                    <textField opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="1000" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Say something…" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Par-175-cht">
+                                                        <rect key="frame" x="0.0" y="0.0" width="307" height="34"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                        <textInputTraits key="textInputTraits" returnKeyType="send"/>
+                                                        <connections>
+                                                            <outlet property="delegate" destination="Par-167-cht" id="Par-176-cht"/>
+                                                        </connections>
+                                                    </textField>
+                                                    <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="1000" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Par-177-cht">
+                                                        <rect key="frame" x="315" y="0.0" width="22" height="34"/>
+                                                        <color key="tintColor" name="LegatoBlue"/>
+                                                        <state key="normal" image="paperplane.fill" catalog="system"/>
+                                                        <connections>
+                                                            <action selector="sendTapped:" destination="Par-167-cht" eventType="touchUpInside" id="Par-178-cht"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" name="LegatoSurface"/>
+                                <constraints>
+                                    <constraint firstItem="Par-168-cht" firstAttribute="top" secondItem="Par-167-cht" secondAttribute="top" constant="12" id="Par-179-cht"/>
+                                    <constraint firstAttribute="bottom" secondItem="Par-168-cht" secondAttribute="bottom" constant="12" id="Par-180-cht"/>
+                                    <constraint firstItem="Par-168-cht" firstAttribute="leading" secondItem="Par-167-cht" secondAttribute="leading" constant="12" id="Par-181-cht"/>
+                                    <constraint firstAttribute="trailing" secondItem="Par-168-cht" secondAttribute="trailing" constant="12" id="Par-182-cht"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="16"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <outlet property="inputField" destination="Par-175-cht" id="Par-183-cht"/>
+                                    <outlet property="tableView" destination="Par-170-cht" id="Par-184-cht"/>
+                                </connections>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Par-185-rom"/>
+                        <color key="backgroundColor" name="LegatoCream"/>
+                        <constraints>
+                            <constraint firstItem="Par-145-rom" firstAttribute="top" secondItem="Par-185-rom" secondAttribute="top" constant="12" id="Par-186-rom"/>
+                            <constraint firstItem="Par-145-rom" firstAttribute="leading" secondItem="Par-144-rom" secondAttribute="leadingMargin" id="Par-187-rom"/>
+                            <constraint firstAttribute="trailingMargin" secondItem="Par-145-rom" secondAttribute="trailing" id="Par-188-rom"/>
+                            <constraint firstItem="Par-167-cht" firstAttribute="top" secondItem="Par-145-rom" secondAttribute="bottom" constant="16" id="Par-189-rom"/>
+                            <constraint firstItem="Par-167-cht" firstAttribute="leading" secondItem="Par-144-rom" secondAttribute="leadingMargin" id="Par-190-rom"/>
+                            <constraint firstAttribute="trailingMargin" secondItem="Par-167-cht" secondAttribute="trailing" id="Par-191-rom"/>
+                            <constraint firstItem="Par-185-rom" firstAttribute="bottom" secondItem="Par-167-cht" secondAttribute="bottom" constant="8" id="Par-192-rom"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Party Room" largeTitleDisplayMode="never" id="Par-193-rom"/>
+                    <connections>
+                        <outlet property="albumLabel" destination="Par-152-rom" id="Par-194-out"/>
+                        <outlet property="chatBottomConstraint" destination="Par-192-rom" id="Par-195-out"/>
+                        <outlet property="chatView" destination="Par-167-cht" id="Par-196-out"/>
+                        <outlet property="coverImageView" destination="Par-147-rom" id="Par-197-out"/>
+                        <outlet property="durationLabel" destination="Par-158-rom" id="Par-198-out"/>
+                        <outlet property="elapsedLabel" destination="Par-157-rom" id="Par-199-out"/>
+                        <outlet property="endButton" destination="Par-165-rom" id="Par-200-out"/>
+                        <outlet property="hostControls" destination="Par-160-rom" id="Par-201-out"/>
+                        <outlet property="hostLabel" destination="Par-153-rom" id="Par-202-out"/>
+                        <outlet property="playPauseButton" destination="Par-161-rom" id="Par-203-out"/>
+                        <outlet property="progressView" destination="Par-155-rom" id="Par-204-out"/>
+                        <outlet property="skipButton" destination="Par-163-rom" id="Par-205-out"/>
+                        <outlet property="songLabel" destination="Par-151-rom" id="Par-206-out"/>
+                        <outlet property="statusLabel" destination="Par-159-rom" id="Par-207-out"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Par-208-rom" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2144" y="0.0"/>
+        </scene>
     </scenes>
     <resources>
-        <image name="headphones" catalog="system" width="128" height="123"/>
+        <image name="bell.fill" catalog="system" width="32" height="32"/>
+        <image name="calendar.badge.plus" catalog="system" width="32" height="32"/>
+        <image name="chevron.right" catalog="system" width="32" height="32"/>
+        <image name="forward.fill" catalog="system" width="32" height="32"/>
+        <image name="headphones" catalog="system" width="32" height="32"/>
+        <image name="paperplane.fill" catalog="system" width="32" height="32"/>
+        <image name="pause.fill" catalog="system" width="32" height="32"/>
+        <image name="photo.on.rectangle" catalog="system" width="32" height="32"/>
+        <namedColor name="LegatoBlue">
+            <color red="0.16470588235294117" green="0.38823529411764707" blue="0.7686274509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <namedColor name="LegatoCream">
             <color red="0.98039215686274506" green="0.96470588235294119" blue="0.92549019607843142" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
+        <namedColor name="LegatoInk">
+            <color red="0.10000000000000001" green="0.10000000000000001" blue="0.10000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="LegatoMuted">
+            <color red="0.40000000000000002" green="0.40000000000000002" blue="0.40000000000000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="LegatoOnBlue">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </namedColor>
+        <namedColor name="LegatoSurface">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </namedColor>
+        <namedColor name="LegatoYellow">
+            <color red="0.98039215686274506" green="0.80000000000000004" blue="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.21960784310000001" blue="0.23529411759999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
     </resources>
 </document>

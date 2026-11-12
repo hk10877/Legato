@@ -10,7 +10,7 @@
 //  - For You: Live Now (with "See all") + Coming Up (with add-to-calendar)
 //  - Following: people you follow + their live/upcoming parties
 //  - My Parties: parties you host
-//  - "+ Host a party" opens HostPartyViewController
+//  - "+ Host a party" opens HostPartyViewController (segue in Party.storyboard)
 //
 
 import UIKit
@@ -33,10 +33,10 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
 
     private static let collapsedLiveCount = 3
 
-    private let bannerButton = UIButton(type: .system)
-    private let tabControl = UISegmentedControl(items: ["For You", "Following", "My Parties"])
-    private let tableView = UITableView(frame: .zero, style: .insetGrouped)
-    private let emptyLabel = UILabel()
+    @IBOutlet weak var bannerButton: UIButton!
+    @IBOutlet weak var tabControl: UISegmentedControl!
+    @IBOutlet weak var tableView: UITableView!
+    @IBOutlet weak var emptyLabel: UILabel!
 
     private var activeParties: [ListeningParty] = []
     private var myParties: [ListeningParty] = []
@@ -51,12 +51,7 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = PartyStyle.cream
-        navigationItem.rightBarButtonItem = UIBarButtonItem(
-            title: "+ Host a party",
-            primaryAction: UIAction { [weak self] _ in self?.openHostScreen() }
-        )
-        buildLayout()
+        tabControl.setTitleTextAttributes([.foregroundColor: PartyStyle.onBlue], for: .selected)
         startListening()
     }
 
@@ -86,57 +81,14 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         refreshTask?.cancel()
     }
 
-    private func buildLayout() {
-        var bannerConfig = UIButton.Configuration.filled()
-        bannerConfig.baseBackgroundColor = PartyStyle.yellow
-        bannerConfig.baseForegroundColor = PartyStyle.ink
-        bannerConfig.image = UIImage(systemName: "bell.fill")
-        bannerConfig.imagePadding = 8
-        bannerConfig.cornerStyle = .large
-        bannerButton.configuration = bannerConfig
-        bannerButton.isHidden = true
-        bannerButton.addAction(UIAction { [weak self] _ in
-            guard let party = self?.bannerParty else { return }
-            self?.openRoom(partyID: party.id)
-        }, for: .touchUpInside)
+    @IBAction func bannerTapped(_ sender: Any) {
+        guard let party = bannerParty else { return }
+        openRoom(partyID: party.id)
+    }
 
-        tabControl.selectedSegmentIndex = Tab.forYou.rawValue
-        tabControl.selectedSegmentTintColor = PartyStyle.blue
-        tabControl.setTitleTextAttributes([.foregroundColor: PartyStyle.onBlue], for: .selected)
-        tabControl.addAction(UIAction { [weak self] _ in
-            self?.showsAllLive = false
-            self?.rebuildSections()
-        }, for: .valueChanged)
-
-        let header = UIStackView(arrangedSubviews: [bannerButton, tabControl])
-        header.axis = .vertical
-        header.spacing = 12
-        header.translatesAutoresizingMaskIntoConstraints = false
-
-        emptyLabel.textAlignment = .center
-        emptyLabel.numberOfLines = 0
-        emptyLabel.textColor = PartyStyle.muted
-        emptyLabel.font = .preferredFont(forTextStyle: .body)
-
-        tableView.translatesAutoresizingMaskIntoConstraints = false
-        tableView.backgroundColor = .clear
-        tableView.backgroundView = emptyLabel
-        tableView.register(PartyCell.self, forCellReuseIdentifier: PartyCell.reuseID)
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "BasicCell")
-        tableView.dataSource = self
-        tableView.delegate = self
-
-        view.addSubview(header)
-        view.addSubview(tableView)
-        NSLayoutConstraint.activate([
-            header.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
-            header.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
-            header.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
-            tableView.topAnchor.constraint(equalTo: header.bottomAnchor, constant: 4),
-            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
-        ])
+    @IBAction func tabChanged(_ sender: Any) {
+        showsAllLive = false
+        rebuildSections()
     }
 
     private func startListening() {
@@ -207,12 +159,17 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         bannerButton.isHidden = false
     }
 
-    private func openHostScreen() {
-        navigationController?.pushViewController(HostPartyViewController(), animated: true)
+    private func openRoom(partyID: String) {
+        performSegue(withIdentifier: "showRoom", sender: partyID)
     }
 
-    private func openRoom(partyID: String) {
-        navigationController?.pushViewController(PartyRoomViewController(partyID: partyID), animated: true)
+    // Tells the party room which party to open
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "showRoom",
+           let room = segue.destination as? PartyRoomViewController,
+           let partyID = sender as? String {
+            room.partyID = partyID
+        }
     }
 
     private func addToCalendar(_ party: ListeningParty) {
