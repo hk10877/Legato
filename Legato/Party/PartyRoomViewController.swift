@@ -10,7 +10,7 @@ import AVFoundation
 import CoreMedia
 import FirebaseFirestore
 
-// Party Room screen. The layout is in Party.storyboard, so this file only has the logic.
+// The Party Room screen
 final class PartyRoomViewController: UIViewController {
     // Connected to views in Party.storyboard
     @IBOutlet weak var coverImageView: UIImageView!
@@ -42,16 +42,17 @@ final class PartyRoomViewController: UIViewController {
     private var countListener: ListenerRegistration?
     private var tickTask: Task<Void, Never>?
 
+    // Set up the room, join the party and start the clock
     override func viewDidLoad() {
         super.viewDidLoad()
         // Keep the chat box just above the keyboard
         chatBottomConstraint.isActive = false
         chatView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor, constant: -8).isActive = true
-        // Same-width numbers so the time doesn't jiggle while it counts
+        // Use same-width numbers so the time doesn't jump around
         elapsedLabel.font = .monospacedDigitSystemFont(ofSize: 12, weight: .regular)
         durationLabel.font = .monospacedDigitSystemFont(ofSize: 12, weight: .regular)
 
-        // Firestore crashes on an empty ID, so stop if no party was passed in
+        // Stop here if no party was passed in, or the app would crash
         guard !partyID.isEmpty else {
             statusLabel.text = "This party no longer exists."
             return
@@ -73,6 +74,7 @@ final class PartyRoomViewController: UIViewController {
         }
     }
 
+    // Leave the party when you go back
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         if isMovingFromParent || navigationController == nil {
@@ -80,6 +82,7 @@ final class PartyRoomViewController: UIViewController {
         }
     }
 
+    // Stop the music, the chat and the listener count
     private func leaveRoom() {
         tickTask?.cancel()
         partyListener?.remove()
@@ -90,6 +93,7 @@ final class PartyRoomViewController: UIViewController {
         PartyService.shared.leave(partyID: partyID)
     }
 
+    // Keep the party info and listener count up to date
     private func startListening() {
         partyListener = PartyService.shared.listenToParty(id: partyID) { [weak self] party in
             guard let self else { return }
@@ -108,6 +112,7 @@ final class PartyRoomViewController: UIViewController {
         }
     }
 
+    // Show the party name, album and cover
     private func showPartyInfo(_ party: ListeningParty) {
         title = party.name
         albumLabel.text = "\(party.albumTitle) · \(party.albumArtist)"
@@ -120,11 +125,13 @@ final class PartyRoomViewController: UIViewController {
         }
     }
 
+    // Show the host and how many people are listening
     private func updateHostLabel() {
         guard let party else { return }
         hostLabel.text = "Hosted by @\(party.hostName) · \(listenerCount) listening"
     }
 
+    // Runs twice a second to update the screen and the music
     private func tick() {
         guard let party else { return }
         let phase = party.phase()
@@ -152,6 +159,7 @@ final class PartyRoomViewController: UIViewController {
         updateHostControls(for: phase)
     }
 
+    // Keep the music at the same spot as everyone else
     private func sync(trackIndex: Int, track: PartyTrack, positionMs: Int, isPlaying: Bool) {
         if loadedTrackIndex != trackIndex {
             loadedTrackIndex = trackIndex
@@ -178,12 +186,14 @@ final class PartyRoomViewController: UIViewController {
         }
     }
 
+    // Update the progress bar and the times
     private func showProgress(positionMs: Int, durationMs: Int) {
         progressView.progress = durationMs > 0 ? Float(positionMs) / Float(durationMs) : 0
         elapsedLabel.text = PartyStyle.timeString(ms: positionMs)
         durationLabel.text = PartyStyle.timeString(ms: durationMs)
     }
 
+    // Turn the host buttons on or off
     private func updateHostControls(for phase: PartyPhase) {
         guard isHost else { return }
         switch phase {
@@ -199,6 +209,7 @@ final class PartyRoomViewController: UIViewController {
         }
     }
 
+    // Pause or play for everyone
     private func togglePlayback() {
         guard let party, case let .live(index, positionMs, isPlaying) = party.phase() else { return }
         let endsAt: Date
@@ -211,6 +222,7 @@ final class PartyRoomViewController: UIViewController {
                                            trackIndex: index, positionMs: positionMs, endsAt: endsAt)
     }
 
+    // Go to the next song, or end the party after the last one
     private func skipTrack() {
         guard let party, case let .live(index, _, isPlaying) = party.phase() else { return }
         let next = index + 1
@@ -225,6 +237,7 @@ final class PartyRoomViewController: UIViewController {
                                            trackIndex: next, positionMs: 0, endsAt: endsAt)
     }
 
+    // Ask before ending the party
     private func confirmEndParty() {
         guard let party else { return }
         let alert = UIAlertController(title: "End this party?",
@@ -238,15 +251,17 @@ final class PartyRoomViewController: UIViewController {
         present(alert, animated: true)
     }
 
-    // Host buttons from the storyboard
+    // The play and pause button
     @IBAction func playPauseTapped(_ sender: Any) {
         togglePlayback()
     }
 
+    // The skip button
     @IBAction func skipTapped(_ sender: Any) {
         skipTrack()
     }
 
+    // The End Party button
     @IBAction func endTapped(_ sender: Any) {
         confirmEndParty()
     }

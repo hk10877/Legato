@@ -7,9 +7,11 @@
 
 import EventKit
 
+// Adds listening parties to the phone's calendar
 enum PartyCalendar {
     private static let store = EKEventStore()
 
+    // Asks to add events to the calendar
     static func requestAccess() async -> Bool {
         do {
             return try await store.requestWriteOnlyAccessToEvents()
@@ -18,6 +20,7 @@ enum PartyCalendar {
         }
     }
 
+    // Makes a calendar event for a party with a 10 minute alert
     static func makeEvent(for party: ListeningParty) -> EKEvent {
         let event = EKEvent(eventStore: store)
         event.title = "🎧 \(party.name)"
@@ -30,6 +33,7 @@ enum PartyCalendar {
         return event
     }
 
+    // Saves the event to the calendar
     static func save(_ event: EKEvent) throws {
         try store.save(event, span: .thisEvent)
     }

@@ -5,11 +5,12 @@
 
 import UIKit
 
-// Lists everyone you matched with on Echo; tapping one opens the chat
+// Shows everyone you matched with. Tap one to open the chat.
 class EchoMatchesViewController: UITableViewController {
 
     var matches: [EchoMatch] = []
 
+    // Load your matches every time this screen shows
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         EchoChatService.fetchMatches { matches in
@@ -18,6 +19,7 @@ class EchoMatchesViewController: UITableViewController {
         }
     }
 
+    // One row for each match
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         // One row for the "no matches" message when the list is empty
         if matches.isEmpty {
@@ -26,6 +28,7 @@ class EchoMatchesViewController: UITableViewController {
         return matches.count
     }
 
+    // Show the buddy and the concert, or the empty message
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if matches.isEmpty {
             let cell = tableView.dequeueReusableCell(withIdentifier: "EmptyCell", for: indexPath)
@@ -46,6 +49,7 @@ class EchoMatchesViewController: UITableViewController {
         return cell
     }
 
+    // Tell the chat screen which match to open
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         guard segue.identifier == "showChat",
               let chat = segue.destination as? EchoChatViewController,

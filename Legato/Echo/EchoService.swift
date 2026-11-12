@@ -4,6 +4,7 @@ import EventKit
 import FirebaseAuth
 import FirebaseFirestore
 
+// One concert from Ticketmaster
 struct EchoConcert {
     let id: String
     let name: String
@@ -12,12 +13,14 @@ struct EchoConcert {
     let coordinate: CLLocationCoordinate2D
 }
 
+// Another person going to the same concert
 struct EchoBuddy {
     let uid: String
     let username: String
     let miles: Double
 }
 
+// Gets concerts and saves Echo data online
 enum EchoService {
     static let ticketmasterKey = "yfpNwvRaXQjwMnT73PZJikNhQUx5NupE"
 
@@ -26,11 +29,13 @@ enum EchoService {
     static var uid: String { Auth.auth().currentUser?.uid ?? "" }
     static var username: String { Auth.auth().currentUser?.displayName ?? "user" }
 
+    // The search radius, saved on the phone (25 miles to start)
     static var radiusMiles: Int {
         get { let r = UserDefaults.standard.integer(forKey: "echoRadiusMiles"); return r == 0 ? 25 : r }
         set { UserDefaults.standard.set(newValue, forKey: "echoRadiusMiles") }
     }
 
+    // Gets music concerts near you from Ticketmaster
     static func fetchConcerts(near loc: CLLocation, completion: @escaping ([EchoConcert]) -> Void) {
         let c = loc.coordinate
         let url = URL(string: "https://app.ticketmaster.com/discovery/v2/events.json?apikey=\(ticketmasterKey)&classificationName=music&sort=date,asc&size=100&unit=miles&radius=\(radiusMiles)&latlong=\(c.latitude),\(c.longitude)")!
@@ -55,12 +60,14 @@ enum EchoService {
         }.resume()
     }
 
+    // Checks if you said yes to finding a buddy
     static func isOptedIn(completion: @escaping (Bool) -> Void) {
         db.collection("users").document(uid).getDocument { snap, _ in
             completion(snap?.data()?["echoOptIn"] as? Bool ?? false)
         }
     }
 
+    // Saves if you want to find a buddy, for all your concerts
     static func setOptIn(_ isOn: Bool) {
         db.collection("users").document(uid).setData(["echoOptIn": isOn], merge: true)
         db.collection("echoAttendees").whereField("uid", isEqualTo: uid).getDocuments { snap, _ in
@@ -68,6 +75,7 @@ enum EchoService {
         }
     }
 
+    // Saves that you are going to this concert
     static func markGoing(_ concert: EchoConcert, from loc: CLLocation, completion: @escaping () -> Void = {}) {
         isOptedIn { optedIn in
             db.collection("echoAttendees").document("\(concert.id)_\(uid)").setData([
@@ -83,6 +91,7 @@ enum EchoService {
         }
     }
 
+    // Adds the concert to your phone's calendar
     static func addToCalendar(_ concert: EchoConcert, completion: @escaping (Bool) -> Void) {
         eventStore.requestWriteOnlyAccessToEvents { granted, _ in
             var saved = false
@@ -99,6 +108,7 @@ enum EchoService {
         }
     }
 
+    // Gets people going to the concert you haven't swiped on yet, closest first
     static func fetchBuddies(for concert: EchoConcert, near loc: CLLocation, completion: @escaping ([EchoBuddy]) -> Void) {
         db.collection("echoLikes")
             .whereField("from", isEqualTo: uid)
@@ -125,6 +135,7 @@ enum EchoService {
             }
     }
 
+    // Saves your like or pass and checks if it's a match
     static func swipe(_ buddy: EchoBuddy, liked: Bool, concert: EchoConcert, completion: @escaping (Bool) -> Void) {
         let likes = db.collection("echoLikes")
         likes.document("\(concert.id)_\(uid)_\(buddy.uid)").setData([
@@ -132,7 +143,7 @@ enum EchoService {
         ]) { _ in
             guard liked else { return completion(false) }
 
-            // Check their like only after ours is saved, so two people liking at the same time still match
+            // Save our like first, then check theirs, so two quick likes still match
             likes.document("\(concert.id)_\(buddy.uid)_\(uid)").getDocument { snap, _ in
                 let isMatch = snap?.data()?["liked"] as? Bool ?? false
                 if isMatch {
@@ -141,7 +152,7 @@ enum EchoService {
                         "concertId": concert.id,
                         "concertName": concert.name,
                         "users": pair,
-                        // Both usernames, so the Matches list can show who you matched with
+                        // Save both names so the Matches list can show them
                         "names": [uid: username, buddy.uid: buddy.username],
                         "createdAt": FieldValue.serverTimestamp()
                     ])

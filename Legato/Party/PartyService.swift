@@ -9,16 +9,21 @@ import Foundation
 import FirebaseAuth
 import FirebaseFirestore
 
+// Reads and saves Listening Party data online
 final class PartyService {
+    // The one shared copy used by every screen
     static let shared = PartyService()
+    // Private so no other copy can be made
     private init() {}
 
     private let db = Firestore.firestore()
     private var parties: CollectionReference { db.collection("parties") }
 
+    // Who is logged in
     var currentUid: String? { Auth.auth().currentUser?.uid }
     var currentName: String { Auth.auth().currentUser?.displayName ?? "listener" }
 
+    // Keeps the list of parties that haven't ended up to date
     func listenToActiveParties(onChange: @escaping ([ListeningParty]) -> Void) -> ListenerRegistration {
         parties
             .whereField("endsAt", isGreaterThan: Timestamp(date: Date()))
@@ -30,6 +35,7 @@ final class PartyService {
             }
     }
 
+    // Keeps the list of parties you host up to date
     func listenToMyParties(onChange: @escaping ([ListeningParty]) -> Void) -> ListenerRegistration? {
         guard let uid = currentUid else { return nil }
         return parties
@@ -41,12 +47,14 @@ final class PartyService {
             }
     }
 
+    // Keeps one party up to date
     func listenToParty(id: String, onChange: @escaping (ListeningParty?) -> Void) -> ListenerRegistration {
         parties.document(id).addSnapshotListener { snapshot, _ in
             onChange(snapshot.flatMap { ListeningParty(document: $0) })
         }
     }
 
+    // Gets the people you follow
     func fetchFollowing(completion: @escaping (Set<String>) -> Void) {
         guard let uid = currentUid else { completion([]); return }
         db.collection("users").document(uid).getDocument { snapshot, _ in
@@ -55,11 +63,13 @@ final class PartyService {
         }
     }
 
+    // Saves your user ID so others can see it
     func saveMyProfile() {
         guard let uid = currentUid else { return }
         db.collection("users").document(uid).setData(["userID": currentName], merge: true)
     }
 
+    // Gets the user IDs of people you follow (up to 30)
     func fetchUserIDs(for uids: Set<String>, completion: @escaping ([String]) -> Void) {
         let ids = Array(uids.prefix(30))
         guard !ids.isEmpty else { completion([]); return }
@@ -69,6 +79,7 @@ final class PartyService {
         }
     }
 
+    // Saves a new party and gives back its ID
     func createParty(name: String,
                      description: String,
                      vibes: [String],
@@ -109,6 +120,7 @@ final class PartyService {
         }
     }
 
+    // Saves play, pause or skip for everyone
     func updatePlayback(partyID: String, isPlaying: Bool, trackIndex: Int, positionMs: Int, endsAt: Date) {
         let playback: [String: Any] = [
             "isPlaying": isPlaying,
@@ -122,27 +134,32 @@ final class PartyService {
         ])
     }
 
+    // Ends the party for everyone
     func endParty(partyID: String, trackCount: Int) {
         updatePlayback(partyID: partyID, isPlaying: false, trackIndex: trackCount, positionMs: 0, endsAt: Date())
     }
 
+    // Adds you to the party's listeners
     func join(partyID: String) {
         guard let uid = currentUid else { return }
         parties.document(partyID).collection("listeners").document(uid)
             .setData(["name": currentName, "joinedAt": FieldValue.serverTimestamp()])
     }
 
+    // Removes you from the party's listeners
     func leave(partyID: String) {
         guard let uid = currentUid else { return }
         parties.document(partyID).collection("listeners").document(uid).delete()
     }
 
+    // Keeps the number of listeners up to date
     func listenToListenerCount(partyID: String, onChange: @escaping (Int) -> Void) -> ListenerRegistration {
         parties.document(partyID).collection("listeners").addSnapshotListener { snapshot, _ in
             onChange(snapshot?.count ?? 0)
         }
     }
 
+    // Gets the last 100 messages and updates when a new one comes in
     func listenToMessages(partyID: String, onChange: @escaping ([PartyMessage]) -> Void) -> ListenerRegistration {
         parties.document(partyID).collection("messages")
             .order(by: "createdAt")
@@ -152,6 +169,7 @@ final class PartyService {
             }
     }
 
+    // Saves one chat message
     func sendMessage(partyID: String, text: String) {
         guard let uid = currentUid else { return }
         parties.document(partyID).collection("messages").addDocument(data: [

@@ -5,22 +5,17 @@
 //  Created by Kumari, Harshita on 11/6/26.
 //
 
-//  Root screen of the Listening Party tab.
-//  - Banner when one of your parties is about to start
-//  - For You: Live Now (with "See all") + Coming Up (with add-to-calendar)
-//  - Following: people you follow + their live/upcoming parties
-//  - My Parties: parties you host
-//  - "+ Host a party" opens HostPartyViewController (segue in Party.storyboard)
-//
-
 import UIKit
 import FirebaseFirestore
 
+// The Listening Party tab. It lists parties and lets you host one.
 final class PartyListViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
+    // The three tabs at the top
     private enum Tab: Int {
         case forYou = 0, following, mine
     }
 
+    // One section of the list, like Live Now or Coming Up
     private struct Section {
         let title: String
         var parties: [ListeningParty] = []
@@ -50,13 +45,15 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
     private var listeners: [ListenerRegistration] = []
     private var refreshTask: Task<Void, Never>?
 
+    // Start loading parties
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Text color on the selected tab can't be set in the storyboard
+        // The storyboard can't set the selected tab's text color, so set it here
         tabControl.setTitleTextAttributes([.foregroundColor: PartyStyle.onBlue], for: .selected)
         startListening()
     }
 
+    // Load who you follow and refresh the list every 15 seconds
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         PartyService.shared.saveMyProfile()
@@ -78,23 +75,25 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         }
     }
 
+    // Stop refreshing when you leave
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         refreshTask?.cancel()
     }
 
-    // The yellow "starts in ... min" banner opens that party
+    // The yellow banner opens the party that starts soon
     @IBAction func bannerTapped(_ sender: Any) {
         guard let party = bannerParty else { return }
         openRoom(partyID: party.id)
     }
 
-    // For You / Following / My Parties changed
+    // You picked For You, Following or My Parties
     @IBAction func tabChanged(_ sender: Any) {
         showsAllLive = false
         rebuildSections()
     }
 
+    // Keep the party lists up to date
     private func startListening() {
         listeners.append(PartyService.shared.listenToActiveParties { [weak self] parties in
             self?.activeParties = parties
@@ -108,12 +107,14 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         }
     }
 
+    // You can see a party if it's public, yours, or from someone you follow
     private func canSee(_ party: ListeningParty) -> Bool {
         party.visibility == .everyone
             || party.hostUid == PartyService.shared.currentUid
             || following.contains(party.hostUid)
     }
 
+    // Build the sections for the tab you picked
     private func rebuildSections() {
         let visible = activeParties.filter { canSee($0) && !$0.isEnded }
 
@@ -149,6 +150,7 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         updateBanner()
     }
 
+    // Show the banner if one of your parties starts within an hour
     private func updateBanner() {
         bannerParty = myParties
             .filter { $0.isUpcoming && $0.startAt.timeIntervalSinceNow < 3600 }
@@ -163,7 +165,7 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         bannerButton.isHidden = false
     }
 
-    // Open the Party Room (segue "showRoom" in Party.storyboard)
+    // Open the Party Room
     private func openRoom(partyID: String) {
         performSegue(withIdentifier: "showRoom", sender: partyID)
     }
@@ -177,6 +179,7 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         }
     }
 
+    // Ask for calendar access, then add the party
     private func addToCalendar(_ party: ListeningParty) {
         Task {
             guard await PartyCalendar.requestAccess() else {
@@ -200,29 +203,35 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         }
     }
 
+    // One table section for each list section
     func numberOfSections(in tableView: UITableView) -> Int {
         sections.count
     }
 
+    // Section titles like Live Now
     func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
         sections[section].title
     }
 
+    // Live Now shows only 3 parties until you tap See all
     private func visiblePartyCount(_ section: Section) -> Int {
         guard section.isCollapsible, !showsAllLive else { return section.parties.count }
         return min(section.parties.count, Self.collapsedLiveCount)
     }
 
+    // True if Live Now needs a See all row
     private func hasSeeAllRow(_ section: Section) -> Bool {
         section.isCollapsible && !showsAllLive && section.parties.count > Self.collapsedLiveCount
     }
 
+    // Rows for people or parties, plus the See all row
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         let section = sections[section]
         if !section.userIDs.isEmpty { return section.userIDs.count }
         return visiblePartyCount(section) + (hasSeeAllRow(section) ? 1 : 0)
     }
 
+    // Show a person, the See all row, or a party
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let section = sections[indexPath.section]
 
@@ -259,6 +268,7 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         return cell
     }
 
+    // Tap See all to show more, or tap a party to open it
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         let section = sections[indexPath.section]

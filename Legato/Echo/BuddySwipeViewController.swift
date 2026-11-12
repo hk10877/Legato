@@ -1,7 +1,7 @@
 import UIKit
 import CoreLocation
 
-// Find a Buddy screen. The card and buttons are in Echo.storyboard.
+// The Find a Buddy screen
 class BuddySwipeViewController: UIViewController {
 
     // Connected to views in Echo.storyboard
@@ -16,9 +16,10 @@ class BuddySwipeViewController: UIViewController {
     var location: CLLocation!
     var buddies: [EchoBuddy] = []
 
+    // Load the people going to this concert
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Border color can't be set on the layer in the storyboard
+        // The storyboard can't set the border color, so set it here
         card.layer.borderColor = UIColor(named: "LegatoBlue")?.cgColor
 
         EchoService.fetchBuddies(for: concert, near: location) { list in
@@ -43,16 +44,17 @@ class BuddySwipeViewController: UIViewController {
         infoLabel.text = String(format: "%.1f mi away\nAlso going to %@", buddy.miles, concert.name)
     }
 
-    // PASS and LIKE buttons from the storyboard
+    // The PASS button
     @IBAction func passTapped(_ sender: Any) {
         swipe(liked: false)
     }
 
+    // The LIKE button
     @IBAction func likeTapped(_ sender: Any) {
         swipe(liked: true)
     }
 
-    // Dragging the card (the pan gesture is added in the storyboard)
+    // Moves the card when you drag it
     @IBAction func dragged(_ gesture: UIPanGestureRecognizer) {
         let x = gesture.translation(in: view).x
         switch gesture.state {
@@ -65,16 +67,17 @@ class BuddySwipeViewController: UIViewController {
                 UIView.animate(withDuration: 0.2) { self.card.transform = .identity }
             }
         case .cancelled, .failed:
-            // iOS stopped the drag (for example a call came in), so put the card back
+            // The drag got cut off, so put the card back
             UIView.animate(withDuration: 0.2) { self.card.transform = .identity }
         default:
             break
         }
     }
 
+    // Save a like or pass, then show the next buddy
     func swipe(liked: Bool) {
         guard let buddy = buddies.first else { return }
-        // Remove now and block taps so a double tap can't remove from an empty list
+        // Remove the buddy now and block taps so a double tap can't crash
         buddies.removeFirst()
         view.isUserInteractionEnabled = false
 
@@ -87,12 +90,12 @@ class BuddySwipeViewController: UIViewController {
 
         EchoService.swipe(buddy, liked: liked, concert: concert) { isMatch in
             guard isMatch else { return }
-            // Show the "It's a match!" pop-up (segue "showMatch")
+            // Show the "It's a match!" pop-up
             self.performSegue(withIdentifier: "showMatch", sender: buddy)
         }
     }
 
-    // Passes the buddy to the match pop-up or to the chat screen
+    // Send the buddy to the match pop-up or the chat
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         guard let buddy = sender as? EchoBuddy else { return }
         if segue.identifier == "showMatch", let matchScreen = segue.destination as? EchoMatchViewController {

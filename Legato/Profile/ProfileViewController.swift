@@ -258,7 +258,7 @@ class ProfileViewController: UIViewController, UITableViewDataSource, UITableVie
             openSong(ratedSongs[indexPath.row])
         } else {
             let party = myParties[indexPath.row]
-            // The Party Room now lives in Party.storyboard, so load it from there
+            // Load the Party Room from Party.storyboard
             let partyStoryboard = UIStoryboard(name: "Party", bundle: nil)
             guard let room = partyStoryboard.instantiateViewController(withIdentifier: "PartyRoomViewController") as? PartyRoomViewController else {
                 return

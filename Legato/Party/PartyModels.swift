@@ -8,6 +8,7 @@
 import Foundation
 import FirebaseFirestore
 
+// Settings used across Listening Party
 enum PartyConfig {
     static let releaseWindowDays = 3650
     static let trackDurationMs = 30_000
@@ -16,11 +17,13 @@ enum PartyConfig {
     static let vibes = ["Chill", "Study", "Hype", "Discover", "Late Night"]
 }
 
+// Who can see a party
 enum PartyVisibility: String {
     case everyone
     case followers
 }
 
+// Errors we show when hosting fails
 enum PartyError: LocalizedError {
     case notSignedIn
 
@@ -31,17 +34,20 @@ enum PartyError: LocalizedError {
     }
 }
 
+// One song in a party
 struct PartyTrack {
     let title: String
     let previewURL: URL
     let durationMs: Int
 
+    // Turns the song into data we can save
     var dictionary: [String: Any] {
         ["title": title, "previewURL": previewURL.absoluteString, "durationMs": durationMs]
     }
 }
 
 extension PartyTrack {
+    // Reads a song from saved data
     init?(dictionary: [String: Any]) {
         guard let title = dictionary["title"] as? String,
               let urlString = dictionary["previewURL"] as? String,
@@ -52,18 +58,21 @@ extension PartyTrack {
     }
 }
 
+// Is the music playing, which song, and how far in
 struct PlaybackState {
     var isPlaying: Bool
     var trackIndex: Int
     var positionMs: Int
     var updatedAt: Date
 
+    // Turns this into data we can save
     var dictionary: [String: Any] {
         ["isPlaying": isPlaying, "trackIndex": trackIndex, "positionMs": positionMs, "updatedAt": Timestamp(date: updatedAt)]
     }
 }
 
 extension PlaybackState {
+    // Reads the playback info from saved data
     init(dictionary: [String: Any]) {
         isPlaying = dictionary["isPlaying"] as? Bool ?? false
         trackIndex = dictionary["trackIndex"] as? Int ?? 0
@@ -72,12 +81,14 @@ extension PlaybackState {
     }
 }
 
+// Whether a party is upcoming, live or ended
 enum PartyPhase {
     case upcoming(startsIn: TimeInterval)
     case live(trackIndex: Int, positionMs: Int, isPlaying: Bool)
     case ended
 }
 
+// One listening party
 struct ListeningParty {
     let id: String
     let name: String
@@ -95,13 +106,16 @@ struct ListeningParty {
     let visibility: PartyVisibility
     let playback: PlaybackState
 
+    // Length of all the songs together
     var totalDurationMs: Int { tracks.reduce(0) { $0 + $1.durationMs } }
 
+    // Time left from this song to the end of the party
     func remainingMs(from index: Int, positionMs: Int) -> Int {
         guard index < tracks.count else { return 0 }
         return tracks[index...].reduce(0) { $0 + $1.durationMs } - positionMs
     }
 
+    // Works out if the party is upcoming, live or ended right now
     func phase(at now: Date = Date()) -> PartyPhase {
         if tracks.isEmpty || playback.trackIndex >= tracks.count { return .ended }
         if now < startAt { return .upcoming(startsIn: startAt.timeIntervalSince(now)) }
@@ -121,12 +135,14 @@ struct ListeningParty {
         return .live(trackIndex: index, positionMs: position, isPlaying: playback.isPlaying)
     }
 
+    // Quick checks for the party's phase
     var isUpcoming: Bool { if case .upcoming = phase() { return true } else { return false } }
     var isLive: Bool { if case .live = phase() { return true } else { return false } }
     var isEnded: Bool { if case .ended = phase() { return true } else { return false } }
 }
 
 extension ListeningParty {
+    // Reads a party from saved data
     init?(document: DocumentSnapshot) {
         guard let data = document.data(with: .estimate),
               let name = data["name"] as? String,
@@ -152,6 +168,7 @@ extension ListeningParty {
     }
 }
 
+// One chat message in a party
 struct PartyMessage {
     let id: String
     let uid: String
@@ -161,6 +178,7 @@ struct PartyMessage {
 }
 
 extension PartyMessage {
+    // Reads a chat message from saved data
     init?(document: DocumentSnapshot) {
         guard let data = document.data(with: .estimate),
               let uid = data["uid"] as? String,

@@ -8,9 +8,11 @@
 import Foundation
 import UserNotifications
 
+// Sends a reminder before your scheduled party
 enum PartyReminder {
     static let minutesBefore = 10
 
+    // Schedules a notification 10 minutes before the party
     static func schedule(partyID: String, name: String, startAt: Date) {
         let fireDate = startAt.addingTimeInterval(TimeInterval(-minutesBefore * 60))
         guard fireDate > Date() else { return }

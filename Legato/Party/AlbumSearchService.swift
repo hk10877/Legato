@@ -7,6 +7,7 @@
 
 import Foundation
 
+// One album from the search
 struct AlbumResult {
     let collectionID: Int
     let title: String
@@ -14,17 +15,21 @@ struct AlbumResult {
     let artworkURL: URL?
     let releaseDate: Date
 
+    // True if the album came out recently enough for a party
     var isRecentRelease: Bool {
         let cutoff = Calendar.current.date(byAdding: .day, value: -PartyConfig.releaseWindowDays, to: Date()) ?? Date()
         return releaseDate >= cutoff
     }
 }
 
+// Searches Apple Music for albums and their songs
 enum AlbumSearchService {
+    // What Apple sends back for an album search
     private struct SearchResponse: Decodable {
         let results: [AlbumJSON]
     }
 
+    // One album in Apple's reply
     private struct AlbumJSON: Decodable {
         let collectionId: Int
         let collectionName: String
@@ -33,10 +38,12 @@ enum AlbumSearchService {
         let releaseDate: String?
     }
 
+    // What Apple sends back for an album's songs
     private struct LookupResponse: Decodable {
         let results: [TrackJSON]
     }
 
+    // One song in Apple's reply
     private struct TrackJSON: Decodable {
         let wrapperType: String
         let trackName: String?
@@ -45,6 +52,7 @@ enum AlbumSearchService {
         let discNumber: Int?
     }
 
+    // Finds albums for a search word, newest first
     static func searchAlbums(term: String) async throws -> [AlbumResult] {
         var components = URLComponents(string: "https://itunes.apple.com/search")!
         components.queryItems = [
@@ -70,6 +78,7 @@ enum AlbumSearchService {
         return albums.sorted { $0.releaseDate > $1.releaseDate }
     }
 
+    // Gets the songs of one album in order
     static func fetchTracks(collectionID: Int) async throws -> [PartyTrack] {
         var components = URLComponents(string: "https://itunes.apple.com/lookup")!
         components.queryItems = [

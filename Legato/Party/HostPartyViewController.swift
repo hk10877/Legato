@@ -7,7 +7,7 @@
 
 import UIKit
 
-// Host a Party form. The layout is in Party.storyboard, so this file only has the logic.
+// The Host a Party form
 final class HostPartyViewController: UIViewController, UITextFieldDelegate {
     // Connected to views in Party.storyboard
     @IBOutlet weak var scrollView: UIScrollView!
@@ -26,13 +26,14 @@ final class HostPartyViewController: UIViewController, UITextFieldDelegate {
     private var selectedAlbum: AlbumResult?
     private var selectedTracks: [PartyTrack] = []
 
+    // Set up the form
     override func viewDidLoad() {
         super.viewDidLoad()
         // Keep the form above the keyboard
         scrollBottomConstraint.isActive = false
         scrollView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor).isActive = true
 
-        // The start time can't be in the past; default is one hour from now
+        // The start time can't be in the past. It starts one hour from now.
         datePicker.minimumDate = Date()
         datePicker.date = Date().addingTimeInterval(3600)
 
@@ -46,28 +47,30 @@ final class HostPartyViewController: UIViewController, UITextFieldDelegate {
         updateWhen()
     }
 
+    // Pressing Done closes the keyboard
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         textField.resignFirstResponder()
         return true
     }
 
-    // Start Now / Schedule changed
+    // You picked Start Now or Schedule
     @IBAction func whenChanged(_ sender: Any) {
         updateWhen()
     }
 
-    // Start Party / Schedule Party button
+    // The Start Party or Schedule Party button
     @IBAction func submitTapped(_ sender: Any) {
         submit()
     }
 
+    // Show the date only for Schedule and change the button text
     private func updateWhen() {
         let startsNow = whenControl.selectedSegmentIndex == 0
         dateRow.isHidden = startsNow
         submitButton.configuration?.title = startsNow ? "Start Party" : "Schedule Party"
     }
 
-    // The album button opens the picker; this tells the picker what to do with the chosen album
+    // Tell the album picker what to do with the album you pick
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "showAlbumPicker", let picker = segue.destination as? AlbumPickerViewController {
             picker.onPick = { [weak self] album, tracks in
@@ -76,6 +79,7 @@ final class HostPartyViewController: UIViewController, UITextFieldDelegate {
         }
     }
 
+    // Fill in the form with the album you picked
     private func selectAlbum(_ album: AlbumResult, tracks: [PartyTrack]) {
         selectedAlbum = album
         selectedTracks = tracks
@@ -103,6 +107,7 @@ final class HostPartyViewController: UIViewController, UITextFieldDelegate {
         }
     }
 
+    // Check the form and create the party
     private func submit() {
         view.endEditing(true)
         guard let album = selectedAlbum, !selectedTracks.isEmpty else {

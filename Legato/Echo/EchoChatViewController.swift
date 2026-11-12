@@ -21,6 +21,7 @@ class EchoChatViewController: UIViewController, UITableViewDataSource, UITextFie
     var messages: [EchoMessage] = []
     var listener: ListenerRegistration?
 
+    // Show the buddy's name at the top
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "@\(buddyName)"
@@ -29,6 +30,7 @@ class EchoChatViewController: UIViewController, UITableViewDataSource, UITextFie
         inputStackView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor, constant: -8).isActive = true
     }
 
+    // Start loading messages when the chat opens
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         guard !matchID.isEmpty, listener == nil else {
@@ -44,22 +46,26 @@ class EchoChatViewController: UIViewController, UITableViewDataSource, UITextFie
         }
     }
 
+    // Stop loading messages when you leave
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        // Stop listening so reopening the chat doesn't add a second listener
+        // Stop listening so reopening the chat doesn't load messages twice
         listener?.remove()
         listener = nil
     }
 
+    // The send button
     @IBAction func sendTapped(_ sender: Any) {
         sendMessage()
     }
 
+    // Pressing Return also sends the message
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         sendMessage()
         return true
     }
 
+    // Check the message, then send it
     func sendMessage() {
         let text = (messageTextField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !matchID.isEmpty else {
@@ -79,10 +85,12 @@ class EchoChatViewController: UIViewController, UITableViewDataSource, UITextFie
         }
     }
 
+    // One row for each message
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return messages.count
     }
 
+    // Show who sent the message and what it says
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let message = messages[indexPath.row]
         let isMine = message.uid == EchoService.uid

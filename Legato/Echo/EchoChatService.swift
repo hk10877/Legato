@@ -5,16 +5,16 @@
 
 import FirebaseFirestore
 
-// Loads Echo matches and sends and listens to chat messages in Firestore
+// Loads your matches and sends and gets chat messages
 class EchoChatService {
 
-    // Same ID EchoService.swipe saves: the concert, then both user IDs in sorted order
+    // Makes the chat ID from the concert and both user IDs
     static func matchID(concertId: String, buddyUid: String) -> String {
         let pair = [EchoService.uid, buddyUid].sorted()
         return "\(concertId)_\(pair[0])_\(pair[1])"
     }
 
-    // Every match the signed-in user is part of, newest first
+    // Gets all your matches, newest first
     static func fetchMatches(completion: @escaping ([EchoMatch]) -> Void) {
         let myUid = EchoService.uid
         EchoService.db.collection("echoMatches")
@@ -41,7 +41,7 @@ class EchoChatService {
             }
     }
 
-    // Calls onChange with the latest 100 messages every time the chat changes
+    // Gets the last 100 messages and updates when a new one comes in
     static func listenToMessages(matchID: String, onChange: @escaping ([EchoMessage]) -> Void) -> ListenerRegistration {
         return EchoService.db.collection("echoMatches").document(matchID).collection("messages")
             .order(by: "createdAt")
@@ -62,7 +62,7 @@ class EchoChatService {
             }
     }
 
-    // Saves one message; completion is true if Firestore accepted it
+    // Saves one message and tells you if it worked
     static func sendMessage(matchID: String, text: String, completion: @escaping (Bool) -> Void) {
         let data: [String: Any] = [
             "uid": EchoService.uid,

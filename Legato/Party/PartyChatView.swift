@@ -8,7 +8,7 @@
 import UIKit
 import FirebaseFirestore
 
-// Live chat box inside the Party Room (layout is in Party.storyboard)
+// The chat box inside the Party Room
 final class PartyChatView: UIView, UITableViewDataSource, UITextFieldDelegate {
     // Connected to views in Party.storyboard
     @IBOutlet weak var tableView: UITableView!
@@ -18,6 +18,7 @@ final class PartyChatView: UIView, UITableViewDataSource, UITextFieldDelegate {
     private var partyID: String?
     private var listener: ListenerRegistration?
 
+    // Start loading messages for this party
     func configure(partyID: String) {
         self.partyID = partyID
         listener?.remove()
@@ -31,16 +32,18 @@ final class PartyChatView: UIView, UITableViewDataSource, UITextFieldDelegate {
         }
     }
 
+    // Stop loading messages
     func stop() {
         listener?.remove()
         listener = nil
     }
 
-    // Paper plane button
+    // The send button
     @IBAction func sendTapped(_ sender: Any) {
         send()
     }
 
+    // Send the typed message
     private func send() {
         let text = (inputField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, let partyID else { return }
@@ -48,15 +51,18 @@ final class PartyChatView: UIView, UITableViewDataSource, UITextFieldDelegate {
         inputField.text = ""
     }
 
+    // Pressing Return also sends the message
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         send()
         return true
     }
 
+    // One row for each message
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         messages.count
     }
 
+    // Show who sent the message and what it says
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "ChatCell", for: indexPath)
         let message = messages[indexPath.row]

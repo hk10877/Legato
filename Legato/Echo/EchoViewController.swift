@@ -6,8 +6,7 @@ class EchoVenuePin: MKPointAnnotation {
     var concerts: [EchoConcert] = []
 }
 
-// Echo map screen. The layout is in Echo.storyboard, so this file only has the logic.
-// The chat bubble button opens Matches with a segue in the storyboard.
+// The Echo map screen
 class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapViewDelegate {
 
     // Connected to views in Echo.storyboard
@@ -21,6 +20,7 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
     // Austin, used only if the real location can't be found
     let fallbackLocation = CLLocation(latitude: 30.2672, longitude: -97.7431)
 
+    // Set up the radius picker and check location access
     override func viewDidLoad() {
         super.viewDidLoad()
         // Start on the saved radius and make the selected text white
@@ -30,7 +30,7 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         locationManagerDidChangeAuthorization(locManager)
     }
 
-    // "Allow While Using App" button: ask for location, or open Settings if we already asked
+    // The Allow button asks for location, or opens Settings if we already asked
     @IBAction func allowTapped(_ sender: Any) {
         if locManager.authorizationStatus == .notDetermined {
             locManager.requestWhenInUseAuthorization()
@@ -39,17 +39,18 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         }
     }
 
-    // "Not Now" button: go back to the Home tab
+    // The Not Now button goes back to the Home tab
     @IBAction func notNowTapped(_ sender: Any) {
         tabBarController?.selectedIndex = 0
     }
 
-    // The radius picker changed, so search for concerts again
+    // The radius picker changed, so search again
     @IBAction func radiusChanged(_ sender: Any) {
         EchoService.radiusMiles = radiusOptions[radiusControl.selectedSegmentIndex]
         loadConcerts()
     }
 
+    // Move the map to you and show concert pins
     func loadConcerts() {
         guard let here = here else { return }
         let meters = Double(EchoService.radiusMiles) * 1609.344 * 2
@@ -70,20 +71,23 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         }
     }
 
+    // Show the map if location is allowed, or the intro if not
     func locationManagerDidChangeAuthorization(_ m: CLLocationManager) {
         let allowed = m.authorizationStatus == .authorizedWhenInUse || m.authorizationStatus == .authorizedAlways
         introStackView.isHidden = allowed
         mapView.isHidden = !allowed
         radiusControl.isHidden = !allowed
-        // Concerts load once the real location arrives, so an old search can't replace a newer one
+        // Only load concerts after we get the real location
         if allowed { m.requestLocation() }
     }
 
+    // We got your location, so load concerts
     func locationManager(_ m: CLLocationManager, didUpdateLocations locs: [CLLocation]) {
         here = locs.last
         loadConcerts()
     }
 
+    // Location failed, so use Austin instead
     func locationManager(_ m: CLLocationManager, didFailWithError error: Error) {
         print("Location error:", error)
         if here == nil {
@@ -92,6 +96,7 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         }
     }
 
+    // Draw each venue as a blue music pin
     func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
         guard let pin = annotation as? EchoVenuePin else { return nil }
         let marker = MKMarkerAnnotationView(annotation: pin, reuseIdentifier: nil)
@@ -101,6 +106,7 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         return marker
     }
 
+    // Tapping a pin shows its concert, or a list if there are a few
     func mapView(_ mapView: MKMapView, didSelect annotation: MKAnnotation) {
         guard let pin = annotation as? EchoVenuePin else { return }
         mapView.deselectAnnotation(pin, animated: true)
@@ -116,6 +122,7 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         present(sheet, animated: true)
     }
 
+    // Show Add to Calendar and Find a Buddy for one concert
     func showConcert(_ c: EchoConcert) {
         let sheet = UIAlertController(title: c.name,
                                       message: "\(c.date.formatted(date: .complete, time: .shortened))\n\(c.venue)",
@@ -126,7 +133,7 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         present(sheet, animated: true)
     }
 
-    // Firestore crashes on an empty user ID, so stop here if nobody is logged in
+    // Stop here if nobody is logged in, or the app would crash
     func isLoggedIn() -> Bool {
         if EchoService.uid.isEmpty {
             echoAlert("Not logged in", "Please log in again to use Echo.")
@@ -135,6 +142,7 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         return true
     }
 
+    // Save that you're going and add the concert to your calendar
     func addToCalendar(_ c: EchoConcert) {
         guard let here = here, isLoggedIn() else { return }
         EchoService.markGoing(c, from: here)
@@ -147,6 +155,7 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         }
     }
 
+    // Ask first, then open Find a Buddy
     func findBuddy(_ c: EchoConcert) {
         guard let here = here, isLoggedIn() else { return }
         let ask = UIAlertController(title: "Find a concert buddy?",
@@ -156,7 +165,7 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         ask.addAction(UIAlertAction(title: "Let's Go", style: .default) { _ in
             EchoService.setOptIn(true)
             EchoService.markGoing(c, from: here)
-            // Open Find a Buddy (segue "showBuddy" in Echo.storyboard)
+            // Open the Find a Buddy screen
             self.performSegue(withIdentifier: "showBuddy", sender: c)
         })
         present(ask, animated: true)
@@ -173,7 +182,9 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
     }
 }
 
+// Alert used by the Echo screens
 extension UIViewController {
+    // Shows a simple alert with an OK button
     func echoAlert(_ title: String, _ message: String) {
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "OK", style: .default))

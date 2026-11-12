@@ -1,10 +1,10 @@
 import UIKit
 
-// One party row in the Listening Party list (layout is in Party.storyboard)
+// One party row in the Listening Party list
 final class PartyCell: UITableViewCell {
     static let reuseID = "PartyCell"
 
-    // Connected to views in the PartyCell row in Party.storyboard
+    // Connected to the party row in Party.storyboard
     @IBOutlet weak var coverImageView: UIImageView!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
@@ -14,6 +14,7 @@ final class PartyCell: UITableViewCell {
     var onCalendarTapped: (() -> Void)?
     private var imageURL: URL?
 
+    // Clear the old party before the row is reused
     override func prepareForReuse() {
         super.prepareForReuse()
         coverImageView.image = nil
@@ -21,11 +22,12 @@ final class PartyCell: UITableViewCell {
         onCalendarTapped = nil
     }
 
-    // Calendar button; the party list decides what it does
+    // The calendar button. The party list decides what it does.
     @IBAction func calendarTapped(_ sender: Any) {
         onCalendarTapped?()
     }
 
+    // Fill the row with one party's info
     func configure(with party: ListeningParty, showsCalendar: Bool) {
         titleLabel.text = party.name
         subtitleLabel.text = "\(party.albumTitle) · \(party.albumArtist)"

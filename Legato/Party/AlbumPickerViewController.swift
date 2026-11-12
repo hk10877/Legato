@@ -7,7 +7,7 @@
 
 import UIKit
 
-// Choose a Release screen. The table is in Party.storyboard; the search bar is made in code.
+// The Choose a Release screen. The search bar is made in code.
 final class AlbumPickerViewController: UITableViewController, UISearchBarDelegate {
     // Set by HostPartyViewController before this screen opens
     var onPick: ((AlbumResult, [PartyTrack]) -> Void)?
@@ -16,6 +16,7 @@ final class AlbumPickerViewController: UITableViewController, UISearchBarDelegat
     private var albums: [AlbumResult] = []
     private var searchTask: Task<Void, Never>?
 
+    // Add the search bar and the starting message
     override func viewDidLoad() {
         super.viewDidLoad()
         searchController.searchBar.placeholder = "Search an artist or album"
@@ -27,6 +28,7 @@ final class AlbumPickerViewController: UITableViewController, UISearchBarDelegat
         showMessage("Search for an artist to see their new albums.\nParties are only for releases from the last \(PartyConfig.releaseWindowDays) days or upcoming drops.")
     }
 
+    // Search for albums when you press Search
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
         let term = searchBar.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         guard !term.isEmpty else { return }
@@ -49,6 +51,7 @@ final class AlbumPickerViewController: UITableViewController, UISearchBarDelegat
         }
     }
 
+    // Show a message in the middle of the table, or hide it
     private func showMessage(_ text: String?) {
         guard let text else {
             tableView.backgroundView = nil
@@ -63,10 +66,12 @@ final class AlbumPickerViewController: UITableViewController, UISearchBarDelegat
         tableView.backgroundView = label
     }
 
+    // One row for each album
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         albums.count
     }
 
+    // Show the album name, artist, date and cover
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "AlbumCell", for: indexPath)
         let album = albums[indexPath.row]
@@ -96,6 +101,7 @@ final class AlbumPickerViewController: UITableViewController, UISearchBarDelegat
         return cell
     }
 
+    // Load the album's songs, then go back to the form
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         let album = albums[indexPath.row]
