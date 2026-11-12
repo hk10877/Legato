@@ -1,8 +1,10 @@
 import UIKit
 import CoreLocation
 
+// Find a Buddy screen. The card and buttons are in Echo.storyboard.
 class BuddySwipeViewController: UIViewController {
 
+    // Connected to views in Echo.storyboard
     @IBOutlet weak var card: UIView!
     @IBOutlet weak var nameLabel: UILabel!
     @IBOutlet weak var infoLabel: UILabel!
@@ -25,6 +27,7 @@ class BuddySwipeViewController: UIViewController {
         }
     }
 
+    // Show the next buddy, or a message when there is nobody left
     func showNext() {
         card.transform = .identity
         let hasBuddy = !buddies.isEmpty
@@ -40,6 +43,7 @@ class BuddySwipeViewController: UIViewController {
         infoLabel.text = String(format: "%.1f mi away\nAlso going to %@", buddy.miles, concert.name)
     }
 
+    // PASS and LIKE buttons from the storyboard
     @IBAction func passTapped(_ sender: Any) {
         swipe(liked: false)
     }
@@ -48,6 +52,7 @@ class BuddySwipeViewController: UIViewController {
         swipe(liked: true)
     }
 
+    // Dragging the card (the pan gesture is added in the storyboard)
     @IBAction func dragged(_ gesture: UIPanGestureRecognizer) {
         let x = gesture.translation(in: view).x
         switch gesture.state {
@@ -82,10 +87,12 @@ class BuddySwipeViewController: UIViewController {
 
         EchoService.swipe(buddy, liked: liked, concert: concert) { isMatch in
             guard isMatch else { return }
+            // Show the "It's a match!" pop-up (segue "showMatch")
             self.performSegue(withIdentifier: "showMatch", sender: buddy)
         }
     }
 
+    // Passes the buddy to the match pop-up or to the chat screen
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         guard let buddy = sender as? EchoBuddy else { return }
         if segue.identifier == "showMatch", let matchScreen = segue.destination as? EchoMatchViewController {

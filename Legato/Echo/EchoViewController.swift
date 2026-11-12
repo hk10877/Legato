@@ -1,12 +1,16 @@
 import UIKit
 import MapKit
 
+// A map pin that holds every concert playing at one venue
 class EchoVenuePin: MKPointAnnotation {
     var concerts: [EchoConcert] = []
 }
 
+// Echo map screen. The layout is in Echo.storyboard, so this file only has the logic.
+// The chat bubble button opens Matches with a segue in the storyboard.
 class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapViewDelegate {
 
+    // Connected to views in Echo.storyboard
     @IBOutlet weak var mapView: MKMapView!
     @IBOutlet weak var radiusControl: UISegmentedControl!
     @IBOutlet weak var introStackView: UIStackView!
@@ -19,12 +23,14 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        // Start on the saved radius and make the selected text white
         radiusControl.selectedSegmentIndex = radiusOptions.firstIndex(of: EchoService.radiusMiles) ?? 1
         radiusControl.setTitleTextAttributes([.foregroundColor: UIColor.white], for: .selected)
         locManager.delegate = self
         locationManagerDidChangeAuthorization(locManager)
     }
 
+    // "Allow While Using App" button: ask for location, or open Settings if we already asked
     @IBAction func allowTapped(_ sender: Any) {
         if locManager.authorizationStatus == .notDetermined {
             locManager.requestWhenInUseAuthorization()
@@ -33,10 +39,12 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         }
     }
 
+    // "Not Now" button: go back to the Home tab
     @IBAction func notNowTapped(_ sender: Any) {
         tabBarController?.selectedIndex = 0
     }
 
+    // The radius picker changed, so search for concerts again
     @IBAction func radiusChanged(_ sender: Any) {
         EchoService.radiusMiles = radiusOptions[radiusControl.selectedSegmentIndex]
         loadConcerts()
@@ -148,6 +156,7 @@ class EchoViewController: UIViewController, CLLocationManagerDelegate, MKMapView
         ask.addAction(UIAlertAction(title: "Let's Go", style: .default) { _ in
             EchoService.setOptIn(true)
             EchoService.markGoing(c, from: here)
+            // Open Find a Buddy (segue "showBuddy" in Echo.storyboard)
             self.performSegue(withIdentifier: "showBuddy", sender: c)
         })
         present(ask, animated: true)

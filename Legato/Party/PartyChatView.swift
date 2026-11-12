@@ -10,6 +10,7 @@ import FirebaseFirestore
 
 // Live chat box inside the Party Room (layout is in Party.storyboard)
 final class PartyChatView: UIView, UITableViewDataSource, UITextFieldDelegate {
+    // Connected to views in Party.storyboard
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var inputField: UITextField!
 
@@ -35,6 +36,7 @@ final class PartyChatView: UIView, UITableViewDataSource, UITextFieldDelegate {
         listener = nil
     }
 
+    // Paper plane button
     @IBAction func sendTapped(_ sender: Any) {
         send()
     }

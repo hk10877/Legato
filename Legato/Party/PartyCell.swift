@@ -4,6 +4,7 @@ import UIKit
 final class PartyCell: UITableViewCell {
     static let reuseID = "PartyCell"
 
+    // Connected to views in the PartyCell row in Party.storyboard
     @IBOutlet weak var coverImageView: UIImageView!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
@@ -20,6 +21,7 @@ final class PartyCell: UITableViewCell {
         onCalendarTapped = nil
     }
 
+    // Calendar button; the party list decides what it does
     @IBAction func calendarTapped(_ sender: Any) {
         onCalendarTapped?()
     }

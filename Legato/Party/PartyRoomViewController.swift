@@ -10,7 +10,9 @@ import AVFoundation
 import CoreMedia
 import FirebaseFirestore
 
+// Party Room screen. The layout is in Party.storyboard, so this file only has the logic.
 final class PartyRoomViewController: UIViewController {
+    // Connected to views in Party.storyboard
     @IBOutlet weak var coverImageView: UIImageView!
     @IBOutlet weak var songLabel: UILabel!
     @IBOutlet weak var albumLabel: UILabel!
@@ -236,6 +238,7 @@ final class PartyRoomViewController: UIViewController {
         present(alert, animated: true)
     }
 
+    // Host buttons from the storyboard
     @IBAction func playPauseTapped(_ sender: Any) {
         togglePlayback()
     }

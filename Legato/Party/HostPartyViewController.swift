@@ -7,7 +7,9 @@
 
 import UIKit
 
+// Host a Party form. The layout is in Party.storyboard, so this file only has the logic.
 final class HostPartyViewController: UIViewController, UITextFieldDelegate {
+    // Connected to views in Party.storyboard
     @IBOutlet weak var scrollView: UIScrollView!
     @IBOutlet weak var scrollBottomConstraint: NSLayoutConstraint!
     @IBOutlet weak var coverImageView: UIImageView!
@@ -30,6 +32,7 @@ final class HostPartyViewController: UIViewController, UITextFieldDelegate {
         scrollBottomConstraint.isActive = false
         scrollView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor).isActive = true
 
+        // The start time can't be in the past; default is one hour from now
         datePicker.minimumDate = Date()
         datePicker.date = Date().addingTimeInterval(3600)
 
@@ -48,10 +51,12 @@ final class HostPartyViewController: UIViewController, UITextFieldDelegate {
         return true
     }
 
+    // Start Now / Schedule changed
     @IBAction func whenChanged(_ sender: Any) {
         updateWhen()
     }
 
+    // Start Party / Schedule Party button
     @IBAction func submitTapped(_ sender: Any) {
         submit()
     }
@@ -142,6 +147,7 @@ final class HostPartyViewController: UIViewController, UITextFieldDelegate {
         }
     }
 
+    // Swap this form for the Party Room, so Back goes to the party list
     private func replaceSelfWithRoom(partyID: String) {
         guard let nav = navigationController,
               let room = storyboard?.instantiateViewController(withIdentifier: "PartyRoomViewController") as? PartyRoomViewController else {

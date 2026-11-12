@@ -33,6 +33,7 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
 
     private static let collapsedLiveCount = 3
 
+    // Connected to views in Party.storyboard
     @IBOutlet weak var bannerButton: UIButton!
     @IBOutlet weak var tabControl: UISegmentedControl!
     @IBOutlet weak var tableView: UITableView!
@@ -51,6 +52,7 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        // Text color on the selected tab can't be set in the storyboard
         tabControl.setTitleTextAttributes([.foregroundColor: PartyStyle.onBlue], for: .selected)
         startListening()
     }
@@ -81,11 +83,13 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         refreshTask?.cancel()
     }
 
+    // The yellow "starts in ... min" banner opens that party
     @IBAction func bannerTapped(_ sender: Any) {
         guard let party = bannerParty else { return }
         openRoom(partyID: party.id)
     }
 
+    // For You / Following / My Parties changed
     @IBAction func tabChanged(_ sender: Any) {
         showsAllLive = false
         rebuildSections()
@@ -159,6 +163,7 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         bannerButton.isHidden = false
     }
 
+    // Open the Party Room (segue "showRoom" in Party.storyboard)
     private func openRoom(partyID: String) {
         performSegue(withIdentifier: "showRoom", sender: partyID)
     }

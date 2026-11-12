@@ -7,7 +7,9 @@
 
 import UIKit
 
+// Choose a Release screen. The table is in Party.storyboard; the search bar is made in code.
 final class AlbumPickerViewController: UITableViewController, UISearchBarDelegate {
+    // Set by HostPartyViewController before this screen opens
     var onPick: ((AlbumResult, [PartyTrack]) -> Void)?
 
     private let searchController = UISearchController(searchResultsController: nil)
