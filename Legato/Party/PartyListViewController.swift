@@ -121,11 +121,14 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         let newSections: [Section]
         switch Tab(rawValue: tabControl.selectedSegmentIndex) ?? .forYou {
         case .forYou:
+            // parties other people are hosting: live ones first, then upcoming ones by start time
+            let others = visible.filter { $0.hostUid != PartyService.shared.currentUid }
+            let live = others.filter { $0.isLive }
+            let upcoming = others.filter { $0.isUpcoming }
             newSections = [
-                Section(title: "Live Now", parties: visible.filter { $0.isLive }, isCollapsible: true),
-                Section(title: "Coming Up", parties: visible.filter { $0.isUpcoming }, showsCalendar: true)
+                Section(title: "", parties: live + upcoming, showsCalendar: true)
             ]
-            emptyLabel.text = "No parties yet.\nHost one for a new album drop!"
+            emptyLabel.text = "Nobody is hosting a party right now.\nHost one for a new album drop!"
         case .following:
             let fromFollowing = visible.filter { following.contains($0.hostUid) }
             newSections = [
@@ -208,9 +211,10 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         sections.count
     }
 
-    // Section titles like Live Now
+    // Section titles like Live Now (a section with no title gets no header)
     func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        sections[section].title
+        let title = sections[section].title
+        return title.isEmpty ? nil : title
     }
 
     // Live Now shows only 3 parties until you tap See all
