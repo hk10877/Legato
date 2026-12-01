@@ -10,7 +10,7 @@ import FirebaseFirestore
 
 // Settings used across Listening Party
 enum PartyConfig {
-    static let releaseWindowDays = 3650
+    static let releaseWindowDays = 365
     static let trackDurationMs = 30_000
     static let maxDriftSeconds = 1.5
     static let pausedListingHours: Double = 12

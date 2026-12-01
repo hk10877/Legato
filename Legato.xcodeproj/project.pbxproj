@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		61859586309FFD23008E01C0 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 61859585309FFD23008E01C0 /* FirebaseFirestore */; };
 		61E4C894308820860035BC35 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 61E4C893308820860035BC35 /* FirebaseAuth */; };
 		A5DF3B8E309E9CF500992B2D /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = A5DF3B8D309E9CF500992B2D /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
@@ -50,13 +49,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		61859584309FFD23008E01C0 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 		7A5AD34C30818435005C9C1E = {
 			isa = PBXGroup;
 			children = (
@@ -392,11 +384,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		61859585309FFD23008E01C0 /* FirebaseFirestore */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 61E4C892308820860035BC35 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseFirestore;
-		};
 		61E4C893308820860035BC35 /* FirebaseAuth */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 61E4C892308820860035BC35 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;

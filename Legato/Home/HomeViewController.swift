@@ -12,14 +12,18 @@ class HomeViewController: UITableViewController {
     // the best rated albums, loaded from the database
     var topRated: [RatedAlbum] = []
 
-    // albums the user listened to recently, Alisha's code fills this
+    // albums the user listened to recently
     var recentlyListened: [Album] = []
 
-    // loads the top rated albums each time the screen appears
+    // loads the top rated and recently listened albums each time the screen appears
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         TopRatedService.fetchTopAlbums(limit: 5) { [weak self] albums in
             self?.topRated = albums
+            self?.tableView.reloadData()
+        }
+        RecentlyListenedService.fetchRecentAlbums(limit: 5) { [weak self] albums in
+            self?.recentlyListened = albums
             self?.tableView.reloadData()
         }
     }
@@ -30,11 +34,34 @@ class HomeViewController: UITableViewController {
     }
 
     // gives each section its title
-    override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        if section == 0 {
-            return "Top Rated"
-        }
-        return "Recently listened"
+    // draws each section title, lined up with the edge of the cards
+    override func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        let container = UIView()
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.text = section == 0 ? "Top Rated" : "Recently listened"
+        label.font = UIFont.systemFont(ofSize: 20, weight: .semibold)
+        label.textColor = UIColor(named: "LegatoMuted")
+        container.addSubview(label)
+
+        // the first section gets extra space above it, so it does not crowd the Home title
+        let spaceAbove: CGFloat = section == 0 ? 20 : 12
+        NSLayoutConstraint.activate([
+            label.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 12),
+            label.trailingAnchor.constraint(lessThanOrEqualTo: container.trailingAnchor, constant: -20),
+            label.topAnchor.constraint(equalTo: container.topAnchor, constant: spaceAbove),
+            label.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -8)
+        ])
+        return container
+    }
+
+    // room for the title plus the space around it
+    override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        return section == 0 ? 56 : 46
+    }
+    
+    override func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
+        return 32
     }
 
     // one row per album, or one row saying the list is empty
