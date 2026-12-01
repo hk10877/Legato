@@ -20,13 +20,21 @@ struct AuthValidator {
         return nil
     }
     
-    // Validates all user information like userID, email, password
-    static func signUpError(userID: String, email: String, password: String, confirmPassword: String) -> String? {
+    // Checks that the user ID is not empty and has no spaces
+    static func userIDError(_ userID: String) -> String? {
         if userID.isEmpty {
             return "Please enter a user ID."
         }
         if userID.contains(" ") {
             return "User ID can't have spaces."
+        }
+        return nil
+    }
+    
+    // Validates all user information like userID, email, password
+    static func signUpError(userID: String, email: String, password: String, confirmPassword: String) -> String? {
+        if let userIDMessage = userIDError(userID) {
+            return userIDMessage
         }
         if let emailMessage = emailError(email) {
             return emailMessage

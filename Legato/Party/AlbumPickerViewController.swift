@@ -117,13 +117,25 @@ final class AlbumPickerViewController: UITableViewController, UISearchBarDelegat
                                         message: "Apple hasn't published song previews for this release yet. Try another album.")
                     return
                 }
-                self.onPick?(album, tracks)
-                self.searchController.isActive = false
-                self.navigationController?.popViewController(animated: true)
+                self.finishPick(album: album, tracks: tracks)
             } catch {
                 self?.tableView.isUserInteractionEnabled = true
                 self?.showPartyAlert(title: "Couldn't load songs", message: error.localizedDescription)
             }
+        }
+    }
+
+    // Send the pick and go back, waiting for search to close first
+    private func finishPick(album: AlbumResult, tracks: [PartyTrack]) {
+        guard searchController.isActive else {
+            onPick?(album, tracks)
+            navigationController?.popViewController(animated: true)
+            return
+        }
+        // Close the search first, then send the pick and go back
+        searchController.dismiss(animated: true) { [weak self] in
+            self?.onPick?(album, tracks)
+            self?.navigationController?.popViewController(animated: true)
         }
     }
 }

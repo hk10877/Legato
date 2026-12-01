@@ -142,7 +142,9 @@ final class HostPartyViewController: UIViewController, UITextFieldDelegate {
                 if startsNow {
                     self.replaceSelfWithRoom(partyID: partyID)
                 } else {
-                    PartyReminder.schedule(partyID: partyID, name: name, startAt: startAt)
+                    if SettingsService.notificationsOn {
+                        PartyReminder.schedule(partyID: partyID, name: name, startAt: startAt)
+                    }
                     self.showPartyAlert(title: "Party scheduled 🎉",
                                         message: "You have successfully scheduled your party!") {
                         self.navigationController?.popViewController(animated: true)

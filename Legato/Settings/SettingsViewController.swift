@@ -14,9 +14,21 @@ class SettingsViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet weak var notificationSwitch: UISwitch!
     @IBOutlet weak var echoDistanceSegmentedControl: UISegmentedControl!
     
+    // The distance choices, same as the Echo map
+    let distanceOptions = [10, 25, 50, 100]
+    
+    // Fills in the fields with the saved settings
     override func viewDidLoad() {
         super.viewDidLoad()
         userIDTextField.delegate = self
+        userIDTextField.text = Auth.auth().currentUser?.displayName
+        notificationSwitch.isOn = SettingsService.notificationsOn
+        echoDistanceSegmentedControl.selectedSegmentIndex = distanceOptions.firstIndex(of: EchoService.radiusMiles) ?? 1
+        SettingsService.fetchBirthday { [weak self] birthday in
+            if let birthday = birthday {
+                self?.birthdayDatePicker.date = birthday
+            }
+        }
     }
     
     // Dismisses the keyboard when the user taps the return key
@@ -25,15 +37,23 @@ class SettingsViewController: UIViewController, UITextFieldDelegate {
         return true
     }
     
-    // Validates that the userID field is not empty and saves updated user settings
+    // Checks the user ID, then saves the phone settings, user ID and birthday
     @IBAction func saveButtonTapped(_ sender: Any) {
         view.endEditing(true)
         let userID = userIDTextField.text ?? ""
-        if userID.isEmpty {
-            showAlert(title: "Missing User ID", message: "Please enter a user ID.")
+        if let message = AuthValidator.userIDError(userID) {
+            showAlert(title: "Invalid User ID", message: message)
             return
         }
-        showAlert(title: "Saved", message: "Saving isn't connected yet.")
+        SettingsService.notificationsOn = notificationSwitch.isOn
+        EchoService.radiusMiles = distanceOptions[echoDistanceSegmentedControl.selectedSegmentIndex]
+        SettingsService.saveProfile(userID: userID, birthday: birthdayDatePicker.date) { [weak self] success in
+            if success {
+                self?.showAlert(title: "Saved", message: "Your settings were saved.")
+            } else {
+                self?.showAlert(title: "Couldn't save", message: "Couldn't save your User ID or birthday.")
+            }
+        }
     }
     
     // Displays an alert saying "Coming Soon" when the user taps to update their profile picture
@@ -60,8 +80,25 @@ class SettingsViewController: UIViewController, UITextFieldDelegate {
     @IBAction func deleteAccountTapped(_ sender: Any) {
         let alert = UIAlertController(title: "Delete Account?", message: "This can't be undone.", preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Delete", style: .destructive))
+        alert.addAction(UIAlertAction(title: "Delete", style: .destructive) { [weak self] _ in
+            self?.deleteAccount()
+        })
         present(alert, animated: true)
+    }
+    
+    // Deletes the account, then goes back to the login screen
+    private func deleteAccount() {
+        SettingsService.deleteAccount { [weak self] error in
+            if let error = error {
+                if (error as NSError).code == AuthErrorCode.requiresRecentLogin.rawValue {
+                    self?.showAlert(title: "Couldn't delete account", message: "Please log out, log back in, then try again.")
+                } else {
+                    self?.showAlert(title: "Couldn't delete account", message: AuthValidator.firebaseErrorMessage(error: error))
+                }
+                return
+            }
+            self?.view.window?.rootViewController?.dismiss(animated: true)
+        }
     }
     
     // Helper function to help present the alert

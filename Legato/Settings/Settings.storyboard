@@ -86,10 +86,10 @@
                                             <segmentedControl opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="1" translatesAutoresizingMaskIntoConstraints="NO" id="seg-321-nv2">
                                                 <rect key="frame" x="236" y="0.0" width="140" height="32"/>
                                                 <segments>
-                                                    <segment title="5"/>
                                                     <segment title="10"/>
                                                     <segment title="25"/>
                                                     <segment title="50"/>
+                                                    <segment title="100"/>
                                                 </segments>
                                             </segmentedControl>
                                         </subviews>
