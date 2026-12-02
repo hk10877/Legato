@@ -63,7 +63,17 @@ final class AlbumPickerViewController: UITableViewController, UISearchBarDelegat
         label.textAlignment = .center
         label.textColor = PartyStyle.muted
         label.font = .preferredFont(forTextStyle: .body)
-        tableView.backgroundView = label
+        label.translatesAutoresizingMaskIntoConstraints = false
+
+        let container = UIView()
+        container.addSubview(label)
+        NSLayoutConstraint.activate([
+            label.centerXAnchor.constraint(equalTo: container.safeAreaLayoutGuide.centerXAnchor),
+            label.centerYAnchor.constraint(equalTo: container.safeAreaLayoutGuide.centerYAnchor),
+            label.leadingAnchor.constraint(greaterThanOrEqualTo: container.layoutMarginsGuide.leadingAnchor),
+            label.trailingAnchor.constraint(lessThanOrEqualTo: container.layoutMarginsGuide.trailingAnchor)
+        ])
+        tableView.backgroundView = container
     }
 
     // One row for each album

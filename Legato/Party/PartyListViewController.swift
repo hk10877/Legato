@@ -48,6 +48,12 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         super.viewDidLoad()
         // The storyboard can't set the selected tab's text color, so set it here
         tabControl.setTitleTextAttributes([.foregroundColor: PartyStyle.onBlue], for: .selected)
+        view.constraints
+            .first { $0.firstItem === emptyLabel && $0.firstAttribute == .centerY }?
+            .isActive = false
+        emptyLabel.centerYAnchor
+            .constraint(equalTo: tableView.safeAreaLayoutGuide.centerYAnchor)
+            .isActive = true
         startListening()
     }
 
