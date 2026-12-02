@@ -20,7 +20,6 @@ class AlbumViewController: UITableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        loadRatings()
         titleLabel.text = ""
         subtitleLabel.text = ""
         ratingLabel.text = "No ratings yet"
@@ -50,6 +49,12 @@ class AlbumViewController: UITableViewController {
                 }
             }
         }
+    }
+
+    // Reloads the stars every time the page shows, so a new rating appears after going back
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        loadRatings()
     }
 
     // Shows a message in the middle of the table, or removes it when given nil
