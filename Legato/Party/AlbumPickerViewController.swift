@@ -7,7 +7,7 @@
 
 import UIKit
 
-// The Choose a Release screen. The search bar is made in code.
+// The Choose an Album screen. The search bar is made in code.
 final class AlbumPickerViewController: UITableViewController, UISearchBarDelegate {
     // Set by HostPartyViewController before this screen opens
     var onPick: ((AlbumResult, [PartyTrack]) -> Void)?
@@ -25,7 +25,7 @@ final class AlbumPickerViewController: UITableViewController, UISearchBarDelegat
         navigationItem.searchController = searchController
         navigationItem.hidesSearchBarWhenScrolling = false
 
-        showMessage("Search for an artist to see their new albums.\nParties are only for releases from the last \(PartyConfig.releaseWindowDays) days or upcoming drops.")
+        showMessage("Search for an album or artist to start a party.")
     }
 
     // Search for albums when you press Search
@@ -42,9 +42,9 @@ final class AlbumPickerViewController: UITableViewController, UISearchBarDelegat
             do {
                 let results = try await AlbumSearchService.searchAlbums(term: term)
                 guard let self, !Task.isCancelled else { return }
-                self.albums = results.filter { $0.isRecentRelease }
+                self.albums = results
                 self.tableView.reloadData()
-                self.showMessage(self.albums.isEmpty ? "No new releases found for “\(term)”." : nil)
+                self.showMessage(self.albums.isEmpty ? "No albums found for “\(term)”." : nil)
             } catch {
                 self?.showMessage("Search failed. Check your connection and try again.")
             }
@@ -114,7 +114,7 @@ final class AlbumPickerViewController: UITableViewController, UISearchBarDelegat
                 self.tableView.isUserInteractionEnabled = true
                 guard !tracks.isEmpty else {
                     self.showPartyAlert(title: "No previews yet",
-                                        message: "Apple hasn't published song previews for this release yet. Try another album.")
+                                        message: "Apple hasn't published song previews for this album yet. Try another album.")
                     return
                 }
                 self.finishPick(album: album, tracks: tracks)

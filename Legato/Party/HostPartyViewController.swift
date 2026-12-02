@@ -87,7 +87,7 @@ final class HostPartyViewController: UIViewController, UITextFieldDelegate {
         albumButton.configuration?.subtitle = "\(album.artist) · \(tracks.count) songs"
 
         if (nameField.text ?? "").isEmpty {
-            nameField.text = "\(album.title) Release Party"
+            nameField.text = "\(album.title) Listening Party"
         }
 
         let earliest = max(Date(), album.releaseDate)
@@ -111,7 +111,7 @@ final class HostPartyViewController: UIViewController, UITextFieldDelegate {
     private func submit() {
         view.endEditing(true)
         guard let album = selectedAlbum, !selectedTracks.isEmpty else {
-            showPartyAlert(title: "Pick an album", message: "Listening parties are only for album releases. Choose one first.")
+            showPartyAlert(title: "Pick an album", message: "Choose an album for your party first.")
             return
         }
         let name = (nameField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)

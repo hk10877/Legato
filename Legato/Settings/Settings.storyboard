@@ -71,6 +71,9 @@
                                             <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="swi-318-ns9">
                                                 <rect key="frame" x="315" y="0.0" width="63" height="28"/>
                                                 <color key="onTintColor" name="LegatoBlue"/>
+                                                <connections>
+                                                    <action selector="notificationSwitchChanged:" destination="Set-VC-001" eventType="valueChanged" id="act-318-nsw"/>
+                                                </connections>
                                             </switch>
                                         </subviews>
                                     </stackView>

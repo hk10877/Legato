@@ -69,16 +69,6 @@ final class PartyService {
         db.collection("users").document(uid).setData(["userID": currentName], merge: true)
     }
 
-    // Gets the user IDs of people you follow (up to 30)
-    func fetchUserIDs(for uids: Set<String>, completion: @escaping ([String]) -> Void) {
-        let ids = Array(uids.prefix(30))
-        guard !ids.isEmpty else { completion([]); return }
-        db.collection("users").whereField(FieldPath.documentID(), in: ids).getDocuments { snapshot, _ in
-            let names = snapshot?.documents.compactMap { $0.data()["userID"] as? String } ?? []
-            completion(names.sorted())
-        }
-    }
-
     // Saves a new party and gives back its ID
     func createParty(name: String,
                      description: String,

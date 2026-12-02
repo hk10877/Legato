@@ -21,9 +21,8 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         var parties: [ListeningParty] = []
         var showsCalendar = false
         var isCollapsible = false
-        var userIDs: [String] = []
 
-        var isEmpty: Bool { parties.isEmpty && userIDs.isEmpty }
+        var isEmpty: Bool { parties.isEmpty }
     }
 
     private static let collapsedLiveCount = 3
@@ -37,7 +36,6 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
     private var activeParties: [ListeningParty] = []
     private var myParties: [ListeningParty] = []
     private var following: Set<String> = []
-    private var followingUserIDs: [String] = []
     private var showsAllLive = false
     private var sections: [Section] = []
     private var bannerParty: ListeningParty?
@@ -60,10 +58,6 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         PartyService.shared.fetchFollowing { [weak self] ids in
             self?.following = ids
             self?.rebuildSections()
-            PartyService.shared.fetchUserIDs(for: ids) { names in
-                self?.followingUserIDs = names
-                self?.rebuildSections()
-            }
         }
         refreshTask?.cancel()
         refreshTask = Task { [weak self] in
@@ -128,11 +122,11 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
             newSections = [
                 Section(title: "", parties: live + upcoming, showsCalendar: true)
             ]
-            emptyLabel.text = "Nobody is hosting a party right now.\nHost one for a new album drop!"
+            emptyLabel.text = "Nobody is hosting a party right now.\nHost one and listen to an album together!"
         case .following:
+            // only parties hosted by people you follow
             let fromFollowing = visible.filter { following.contains($0.hostUid) }
             newSections = [
-                Section(title: "Following", userIDs: followingUserIDs),
                 Section(title: "Live Now", parties: fromFollowing.filter { $0.isLive }, isCollapsible: true),
                 Section(title: "Coming Up", parties: fromFollowing.filter { $0.isUpcoming }, showsCalendar: true)
             ]
@@ -228,29 +222,15 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
         section.isCollapsible && !showsAllLive && section.parties.count > Self.collapsedLiveCount
     }
 
-    // Rows for people or parties, plus the See all row
+    // Rows for parties, plus the See all row
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         let section = sections[section]
-        if !section.userIDs.isEmpty { return section.userIDs.count }
         return visiblePartyCount(section) + (hasSeeAllRow(section) ? 1 : 0)
     }
 
-    // Show a person, the See all row, or a party
+    // Show the See all row or a party
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let section = sections[indexPath.section]
-
-        if !section.userIDs.isEmpty {
-            let cell = tableView.dequeueReusableCell(withIdentifier: "BasicCell", for: indexPath)
-            var content = cell.defaultContentConfiguration()
-            content.image = UIImage(systemName: "person.crop.circle.fill")
-            content.imageProperties.tintColor = PartyStyle.blue
-            content.text = "@\(section.userIDs[indexPath.row])"
-            cell.contentConfiguration = content
-            cell.backgroundColor = PartyStyle.surface
-            cell.selectionStyle = .none
-            cell.accessoryType = .none
-            return cell
-        }
 
         if indexPath.row >= visiblePartyCount(section) {
             let cell = tableView.dequeueReusableCell(withIdentifier: "BasicCell", for: indexPath)
@@ -276,7 +256,6 @@ final class PartyListViewController: UIViewController, UITableViewDataSource, UI
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         let section = sections[indexPath.section]
-        guard section.userIDs.isEmpty else { return }
         if indexPath.row >= visiblePartyCount(section) {
             showsAllLive = true
             rebuildSections()

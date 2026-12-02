@@ -5,6 +5,7 @@
 
 import UIKit
 import FirebaseAuth
+import UserNotifications
 
 class SettingsViewController: UIViewController, UITextFieldDelegate {
     
@@ -29,8 +30,44 @@ class SettingsViewController: UIViewController, UITextFieldDelegate {
                 self?.birthdayDatePicker.date = birthday
             }
         }
+        // If notifications are blocked in the phone's Settings, show the switch as off
+        Task {
+            let settings = await UNUserNotificationCenter.current().notificationSettings()
+            if settings.authorizationStatus == .denied {
+                notificationSwitch.isOn = false
+                SettingsService.notificationsOn = false
+            }
+        }
     }
-    
+
+    // Asks for notification permission when the switch is turned on
+    @IBAction func notificationSwitchChanged(_ sender: Any) {
+        if !notificationSwitch.isOn {
+            return
+        }
+        Task {
+            let granted = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+            if !granted {
+                notificationSwitch.isOn = false
+                showNotificationsBlockedAlert()
+            }
+        }
+    }
+
+    // Tells the user notifications are blocked and offers to open the phone's Settings
+    private func showNotificationsBlockedAlert() {
+        let alert = UIAlertController(title: "Notifications are off",
+                                      message: "Turn on notifications for Legato in the Settings app to get party reminders.",
+                                      preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Not Now", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Open Settings", style: .default) { _ in
+            if let url = URL(string: UIApplication.openSettingsURLString) {
+                UIApplication.shared.open(url)
+            }
+        })
+        present(alert, animated: true)
+    }
+
     // Dismisses the keyboard when the user taps the return key
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         textField.resignFirstResponder()
@@ -46,6 +83,10 @@ class SettingsViewController: UIViewController, UITextFieldDelegate {
             return
         }
         SettingsService.notificationsOn = notificationSwitch.isOn
+        // Turning notifications off also cancels reminders that were already scheduled
+        if !notificationSwitch.isOn {
+            UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        }
         EchoService.radiusMiles = distanceOptions[echoDistanceSegmentedControl.selectedSegmentIndex]
         SettingsService.saveProfile(userID: userID, birthday: birthdayDatePicker.date) { [weak self] success in
             if success {

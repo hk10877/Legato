@@ -23,7 +23,5 @@
 	</dict>
 	<key>UIUserInterfaceStyle</key>
 	<string>Light</string>
-	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>Legato adds listening parties you save to your calendar</string>
 </dict>
 </plist>

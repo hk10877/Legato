@@ -230,7 +230,7 @@
                                                     </imageView>
                                                 </subviews>
                                             </stackView>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Album Release" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-069-hst">
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Album" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Par-069-hst">
                                                 <rect key="frame" x="0.0" y="172" width="353" height="20.333333333333332"/>
                                                 <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
                                                 <color key="textColor" name="LegatoInk"/>
@@ -238,8 +238,8 @@
                                             </label>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Par-070-hst">
                                                 <rect key="frame" x="0.0" y="204.33333333333334" width="353" height="34.333333333333343"/>
-                                                <state key="normal" title="Choose an album release" image="chevron.right" catalog="system"/>
-                                                <buttonConfiguration key="configuration" style="tinted" image="chevron.right" catalog="system" imagePlacement="trailing" title="Choose an album release" imagePadding="8" titleAlignment="leading">
+                                                <state key="normal" title="Choose an album" image="chevron.right" catalog="system"/>
+                                                <buttonConfiguration key="configuration" style="tinted" image="chevron.right" catalog="system" imagePlacement="trailing" title="Choose an album" imagePadding="8" titleAlignment="leading">
                                                     <color key="baseForegroundColor" name="LegatoBlue"/>
                                                 </buttonConfiguration>
                                                 <connections>
@@ -252,7 +252,7 @@
                                                 <color key="textColor" name="LegatoInk"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="e.g. SOS Release Night" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Par-073-hst">
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="e.g. SOS Listening Night" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Par-073-hst">
                                                 <rect key="frame" x="0.0" y="283" width="353" height="34"/>
                                                 <color key="backgroundColor" name="LegatoSurface"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
@@ -433,7 +433,7 @@
             </objects>
             <point key="canvasLocation" x="812" y="0.0"/>
         </scene>
-        <!--Choose a Release-->
+        <!--Choose an Album-->
         <scene sceneID="Par-135-alb">
             <objects>
                 <tableViewController id="Par-VC-003" customClass="AlbumPickerViewController" customModule="Legato" customModuleProvider="target" sceneMemberID="viewController">
@@ -457,7 +457,7 @@
                             <outlet property="delegate" destination="Par-VC-003" id="Par-140-alb"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" title="Choose a Release" largeTitleDisplayMode="never" id="Par-141-alb"/>
+                    <navigationItem key="navigationItem" title="Choose an Album" largeTitleDisplayMode="never" id="Par-141-alb"/>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Par-142-alb" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>

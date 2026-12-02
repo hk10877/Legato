@@ -168,7 +168,7 @@
 				DEVELOPMENT_TEAM = Q57LV2V66U;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Legato/Info.plist;
-				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Legato saves concerts you are going to in your calendar.";
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Legato adds concerts and listening parties you save to your calendar.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Legato finds concerts and buddies near you.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -203,7 +203,7 @@
 				DEVELOPMENT_TEAM = Q57LV2V66U;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Legato/Info.plist;
-				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Legato saves concerts you are going to in your calendar.";
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Legato adds concerts and listening parties you save to your calendar.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Legato finds concerts and buddies near you.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;

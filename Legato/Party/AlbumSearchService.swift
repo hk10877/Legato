@@ -14,12 +14,6 @@ struct AlbumResult {
     let artist: String
     let artworkURL: URL?
     let releaseDate: Date
-
-    // True if the album came out recently enough for a party
-    var isRecentRelease: Bool {
-        let cutoff = Calendar.current.date(byAdding: .day, value: -PartyConfig.releaseWindowDays, to: Date()) ?? Date()
-        return releaseDate >= cutoff
-    }
 }
 
 // Searches Apple Music for albums and their songs
