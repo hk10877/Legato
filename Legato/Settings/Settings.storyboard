@@ -97,17 +97,6 @@
                                             </segmentedControl>
                                         </subviews>
                                     </stackView>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="btn-322-nw3">
-                                        <rect key="frame" x="0.0" y="371" width="376" height="34.333333333333314"/>
-                                        <state key="normal" title="Link Spotify"/>
-                                        <buttonConfiguration key="configuration" style="plain" title="Link Spotify">
-                                            <fontDescription key="titleFontDescription" type="system" pointSize="17"/>
-                                            <color key="baseForegroundColor" name="LegatoBlue"/>
-                                        </buttonConfiguration>
-                                        <connections>
-                                            <action selector="linkSpotifyTapped:" destination="Set-VC-001" eventType="touchUpInside" id="act-323-nx4"/>
-                                        </connections>
-                                    </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="btn-324-ny5">
                                         <rect key="frame" x="0.0" y="421.33333333333337" width="376" height="52"/>
                                         <constraints>

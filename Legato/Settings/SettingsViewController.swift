@@ -102,11 +102,6 @@ class SettingsViewController: UIViewController, UITextFieldDelegate {
         showAlert(title: "Coming Soon", message: "Changing your photo isn't available yet.")
     }
     
-    // Displays an alert saying "Coming Soon" when the user taps to connect thier spotify account
-    @IBAction func linkSpotifyTapped(_ sender: Any) {
-        showAlert(title: "Coming Soon", message: "Linking your Spotify account isn't available yet.")
-    }
-    
     // Signs the current user out of firebase and brings user to the login screen
     @IBAction func logOutTapped(_ sender: Any) {
         do {
