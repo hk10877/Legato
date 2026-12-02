@@ -169,6 +169,29 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" name="LegatoCream"/>
+                        <view key="tableHeaderView" contentMode="scaleToFill" id="Fol-010-hdr">
+                            <rect key="frame" x="0.0" y="0.0" width="393" height="52"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <subviews>
+                                <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Fol-011-tab">
+                                    <rect key="frame" x="20" y="12" width="353" height="32"/>
+                                    <segments>
+                                        <segment title="Following"/>
+                                        <segment title="Followers"/>
+                                    </segments>
+                                    <color key="selectedSegmentTintColor" name="LegatoBlue"/>
+                                    <connections>
+                                        <action selector="listChanged:" destination="Fol-VC-001" eventType="valueChanged" id="Fol-012-tab"/>
+                                    </connections>
+                                </segmentedControl>
+                            </subviews>
+                            <color key="backgroundColor" name="LegatoCream"/>
+                            <constraints>
+                                <constraint firstItem="Fol-011-tab" firstAttribute="leading" secondItem="Fol-010-hdr" secondAttribute="leading" constant="20" id="Fol-013-hdr"/>
+                                <constraint firstAttribute="trailing" secondItem="Fol-011-tab" secondAttribute="trailing" constant="20" id="Fol-014-hdr"/>
+                                <constraint firstItem="Fol-011-tab" firstAttribute="top" secondItem="Fol-010-hdr" secondAttribute="top" constant="12" id="Fol-015-hdr"/>
+                            </constraints>
+                        </view>
                         <prototypes>
                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="PersonCell" id="Fol-003-lst">
                                 <rect key="frame" x="20" y="55.333332061767578" width="353" height="44"/>
@@ -185,6 +208,9 @@
                         </connections>
                     </tableView>
                     <navigationItem key="navigationItem" title="Following &amp; Followers" largeTitleDisplayMode="never" id="Fol-007-lst"/>
+                    <connections>
+                        <outlet property="listControl" destination="Fol-011-tab" id="Fol-016-out"/>
+                    </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Fol-008-lst" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
@@ -194,6 +220,9 @@
     <resources>
         <image name="gearshape" catalog="system" width="128" height="123"/>
         <image name="person.crop.circle.fill" catalog="system" width="128" height="123"/>
+        <namedColor name="LegatoBlue">
+            <color red="0.16470588235294117" green="0.38823529411764707" blue="0.7686274509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <namedColor name="LegatoCream">
             <color red="0.98039215686274506" green="0.96470588235294119" blue="0.92549019607843142" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

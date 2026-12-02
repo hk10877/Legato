@@ -6,8 +6,11 @@
 import FirebaseAuth
 import UIKit
 
-// Lists new followers, the people you follow and the people who follow you
+// Shows the people you follow or the people who follow you, picked with the switch at the top
 class FollowListViewController: UITableViewController {
+
+    // Following / Followers switch at the top of the list
+    @IBOutlet weak var listControl: UISegmentedControl!
 
     var following: [UserSummary] = []
     var followers: [UserSummary] = []
@@ -17,9 +20,46 @@ class FollowListViewController: UITableViewController {
     var seenFollowerIDs: Set<String>?
     // True once the followers list has loaded at least once
     var followersLoaded = false
+    // True once the Followers tab was opened, so new followers were really seen
+    var viewedFollowers = false
 
     // Shown in a section that has nobody in it yet
     let emptyMessages = ["Not following anyone yet", "No followers yet"]
+
+    // Makes the selected tab's text white, which the storyboard can't set
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        let onBlue = UIColor(named: "LegatoOnBlue") ?? .white
+        listControl.setTitleTextAttributes([.foregroundColor: onBlue], for: .selected)
+    }
+
+    // The switch changed, so show the other list
+    @IBAction func listChanged(_ sender: Any) {
+        markFollowersViewed()
+        tableView.reloadData()
+    }
+
+    // True when the Followers tab is picked
+    func showingFollowers() -> Bool {
+        return listControl.selectedSegmentIndex == 1
+    }
+
+    // Notes that the followers list was looked at
+    func markFollowersViewed() {
+        if showingFollowers() && followersLoaded {
+            viewedFollowers = true
+        }
+    }
+
+    // Puts the counts in the switch, like "Following (3)"
+    func updateTabTitles() {
+        listControl.setTitle("Following (\(following.count))", forSegmentAt: 0)
+        if newFollowers.isEmpty {
+            listControl.setTitle("Followers (\(followers.count))", forSegmentAt: 1)
+        } else {
+            listControl.setTitle("Followers (\(newFollowers.count) new)", forSegmentAt: 1)
+        }
+    }
 
     // Reads who you had already seen, then loads the lists
     override func viewWillAppear(_ animated: Bool) {
@@ -31,8 +71,9 @@ class FollowListViewController: UITableViewController {
     // Remembers today's followers so they aren't new next time
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        // Leaving before the list loads would wrongly save nobody
-        guard followersLoaded else {
+        // Leaving before the list loads would wrongly save nobody,
+        // and new followers stay new until the Followers tab is opened
+        guard followersLoaded && viewedFollowers else {
             return
         }
         let ids = followers.map { $0.uid }
@@ -59,6 +100,7 @@ class FollowListViewController: UITableViewController {
             self.followingSet = Set(followingIDs)
             UserProfileService.fetchUsers(uids: followingIDs) { people in
                 self.following = people
+                self.updateTabTitles()
                 self.tableView.reloadData()
             }
         }
@@ -71,21 +113,26 @@ class FollowListViewController: UITableViewController {
             } else {
                 self.newFollowers = []
             }
+            self.markFollowersViewed()
+            self.updateTabTitles()
             self.tableView.reloadData()
         }
     }
 
-    // True when the New followers section should be at the top
+    // True when the New followers section should be at the top of the Followers tab
     func showsNewSection() -> Bool {
-        return !newFollowers.isEmpty
+        return showingFollowers() && !newFollowers.isEmpty
     }
 
     // Turns a table section into 0 = new, 1 = following, 2 = followers
     func listKind(for section: Int) -> Int {
-        if showsNewSection() {
-            return section
+        if !showingFollowers() {
+            return 1
         }
-        return section + 1
+        if showsNewSection() && section == 0 {
+            return 0
+        }
+        return 2
     }
 
     // The people shown in a table section
@@ -130,20 +177,21 @@ class FollowListViewController: UITableViewController {
         present(alert, animated: true)
     }
 
-    // Three sections when someone is new, otherwise two
+    // Two sections on Followers when someone is new, otherwise one
     override func numberOfSections(in tableView: UITableView) -> Int {
-        return showsNewSection() ? 3 : 2
+        return showsNewSection() ? 2 : 1
     }
 
-    // Section titles with how many people are in each
+    // Titles only when Followers is split into new and everyone
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
+        guard showsNewSection() else {
+            return nil
+        }
         let kind = listKind(for: section)
         if kind == 0 {
             return "New followers (\(newFollowers.count))"
-        } else if kind == 1 {
-            return "Following (\(following.count))"
         }
-        return "Followers (\(followers.count))"
+        return "All followers (\(followers.count))"
     }
 
     // One row for the empty message when a section has nobody
