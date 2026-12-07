@@ -3,6 +3,7 @@
 //  Legato
 //
 
+import UIKit
 import FirebaseAuth
 import FirebaseFirestore
 
@@ -226,6 +227,70 @@ class UserProfileService {
             }
             rated.sort { $0.date > $1.date }
             completion(rated.prefix(5).map { $0.song })
+        }
+    }
+    
+    // Profile Photo
+
+    // Width and height of the saved photo (kept small so it fits in the users document)
+    static let photoSize: CGFloat = 200
+
+    // Crops the photo to a square, shrinks it, and saves it as text in your users document
+    static func savePhoto(_ image: UIImage, completion: @escaping (Bool) -> Void) {
+        guard !myUid.isEmpty, let data = squarePhoto(image).jpegData(compressionQuality: 0.6) else {
+            completion(false)
+            return
+        }
+        let text = data.base64EncodedString()
+        db.collection("users").document(myUid).setData(["photo": text], merge: true) { error in
+            if let error = error {
+                print("Save photo error:", error)
+            }
+            completion(error == nil)
+        }
+    }
+
+    // Gives back someone's saved photo as a circle, or nil if they don't have one
+    static func fetchPhoto(uid: String, completion: @escaping (UIImage?) -> Void) {
+        guard !uid.isEmpty else {
+            completion(nil)
+            return
+        }
+        db.collection("users").document(uid).getDocument { snapshot, error in
+            if let error = error {
+                print("Fetch photo error:", error)
+            }
+            guard let text = snapshot?.data()?["photo"] as? String,
+                  let data = Data(base64Encoded: text),
+                  let image = UIImage(data: data) else {
+                completion(nil)
+                return
+            }
+            completion(circlePhoto(image))
+        }
+    }
+
+    // Cuts the middle square out of the photo and shrinks it to photoSize
+    static func squarePhoto(_ image: UIImage) -> UIImage {
+        let side = min(image.size.width, image.size.height)
+        let scale = photoSize / side
+        let drawSize = CGSize(width: image.size.width * scale, height: image.size.height * scale)
+        let origin = CGPoint(x: (photoSize - drawSize.width) / 2, y: (photoSize - drawSize.height) / 2)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: photoSize, height: photoSize), format: format)
+        return renderer.image { _ in
+            image.draw(in: CGRect(origin: origin, size: drawSize))
+        }
+    }
+
+    // Clips a square photo into a circle so it fits the round profile spot
+    static func circlePhoto(_ image: UIImage) -> UIImage {
+        let rect = CGRect(origin: .zero, size: image.size)
+        let renderer = UIGraphicsImageRenderer(size: image.size)
+        return renderer.image { _ in
+            UIBezierPath(ovalIn: rect).addClip()
+            image.draw(in: rect)
         }
     }
 }

@@ -7,12 +7,13 @@ import UIKit
 import FirebaseAuth
 import FirebaseFirestore
 
-class ProfileViewController: UIViewController, UITableViewDataSource, UITableViewDelegate, UITextFieldDelegate {
+class ProfileViewController: UIViewController, UITableViewDataSource, UITableViewDelegate, UITextFieldDelegate, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
 
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var usernameLabel: UILabel!
     @IBOutlet weak var followCountsLabel: UILabel!
     @IBOutlet weak var bioLabel: UILabel!
+    @IBOutlet weak var profileImageView: UIImageView!
 
     // Row items for each activity section
     let sectionTitles = ["Recently Viewed", "My Ratings", "Listening Parties"]
@@ -33,6 +34,11 @@ class ProfileViewController: UIViewController, UITableViewDataSource, UITableVie
         tableView.delegate = self
         // Tapping the bio opens the Edit Bio pop-up
         bioLabel.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(bioTapped)))
+        
+        // Tapping the profile picture opens the Upload Picture menu
+        profileImageView.isUserInteractionEnabled = true
+        profileImageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(photoTapped)))
+        
         addFollowButton()
     }
 
@@ -42,6 +48,14 @@ class ProfileViewController: UIViewController, UITableViewDataSource, UITableVie
         if let userID = Auth.auth().currentUser?.displayName {
             usernameLabel.text = "@\(userID)"
         }
+        
+        // Show the saved profile photo (picked in Settings)
+        UserProfileService.fetchPhoto(uid: UserProfileService.myUid) { photo in
+            if let photo = photo {
+                self.profileImageView.image = photo
+            }
+        }
+        
         loadProfile()
     }
 
@@ -126,6 +140,49 @@ class ProfileViewController: UIViewController, UITableViewDataSource, UITableVie
         }
         navigationController?.pushViewController(screen, animated: true)
     }
+    
+    // Shows a menu with Upload Picture when the profile picture is tapped
+    @objc func photoTapped() {
+        let sheet = UIAlertController(title: "Profile Picture", message: nil, preferredStyle: .actionSheet)
+        sheet.addAction(UIAlertAction(title: "Upload Picture", style: .default) { _ in
+            self.openPhotoLibrary()
+        })
+        sheet.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        sheet.popoverPresentationController?.sourceView = profileImageView
+        present(sheet, animated: true)
+    }
+
+    // Opens the photo gallery so the user can pick (and square-crop) a picture
+    func openPhotoLibrary() {
+        let picker = UIImagePickerController()
+        picker.sourceType = .photoLibrary
+        picker.allowsEditing = true
+        picker.delegate = self
+        present(picker, animated: true)
+    }
+
+    // Shows the picked photo right away, then saves it to Firestore
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
+        picker.dismiss(animated: true) {
+            guard let image = (info[.editedImage] ?? info[.originalImage]) as? UIImage else {
+                return
+            }
+            let oldPhoto = self.profileImageView.image
+            self.profileImageView.image = UserProfileService.circlePhoto(UserProfileService.squarePhoto(image))
+            UserProfileService.savePhoto(image) { saved in
+                if !saved {
+                    self.profileImageView.image = oldPhoto
+                    self.showAlert("Couldn't save photo", "Check your connection and try again.")
+                }
+            }
+        }
+    }
+
+    // Closes the gallery if the user taps Cancel
+    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        picker.dismiss(animated: true)
+    }
+    
 
     @objc func bioTapped() {
         let alert = UIAlertController(title: "Edit Bio",

@@ -7,7 +7,7 @@ import UIKit
 import FirebaseAuth
 import UserNotifications
 
-class SettingsViewController: UIViewController, UITextFieldDelegate {
+class SettingsViewController: UIViewController, UITextFieldDelegate, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     
     @IBOutlet weak var userIDTextField: UITextField!
     @IBOutlet weak var profileImageView: UIImageView!
@@ -30,6 +30,14 @@ class SettingsViewController: UIViewController, UITextFieldDelegate {
                 self?.birthdayDatePicker.date = birthday
             }
         }
+        
+        // Show the saved profile photo, if there is one
+        UserProfileService.fetchPhoto(uid: UserProfileService.myUid) { [weak self] photo in
+            if let photo = photo {
+                self?.profileImageView.image = photo
+            }
+        }
+        
         // If notifications are blocked in the phone's Settings, show the switch as off
         Task {
             let settings = await UNUserNotificationCenter.current().notificationSettings()
@@ -97,9 +105,35 @@ class SettingsViewController: UIViewController, UITextFieldDelegate {
         }
     }
     
-    // Displays an alert saying "Coming Soon" when the user taps to update their profile picture
+    // Opens the photo library so the user can pick (and square-crop) a new profile picture
     @IBAction func changePhotoTapped(_ sender: Any) {
-        showAlert(title: "Coming Soon", message: "Changing your photo isn't available yet.")
+        let picker = UIImagePickerController()
+        picker.sourceType = .photoLibrary
+        picker.allowsEditing = true
+        picker.delegate = self
+        present(picker, animated: true)
+    }
+
+    // Shows the picked photo right away, then saves it to Firestore
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
+        picker.dismiss(animated: true) {
+            guard let image = (info[.editedImage] ?? info[.originalImage]) as? UIImage else {
+                return
+            }
+            let oldPhoto = self.profileImageView.image
+            self.profileImageView.image = UserProfileService.circlePhoto(UserProfileService.squarePhoto(image))
+            UserProfileService.savePhoto(image) { [weak self] saved in
+                if !saved {
+                    self?.profileImageView.image = oldPhoto
+                    self?.showAlert(title: "Couldn't save photo", message: "Check your connection and try again.")
+                }
+            }
+        }
+    }
+
+    // Closes the photo library if the user taps Cancel
+    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        picker.dismiss(animated: true)
     }
     
     // Signs the current user out of firebase and brings user to the login screen
