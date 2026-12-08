@@ -17,7 +17,10 @@ class SettingsViewController: UIViewController, UITextFieldDelegate, UIImagePick
     
     // The distance choices, same as the Echo map
     let distanceOptions = [10, 25, 50, 100]
-    
+
+    // The new photo the user picked; it is only saved when they tap Save
+    var pickedPhoto: UIImage?
+
     // Fills in the fields with the saved settings
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -82,7 +85,7 @@ class SettingsViewController: UIViewController, UITextFieldDelegate, UIImagePick
         return true
     }
     
-    // Checks the user ID, then saves the phone settings, user ID and birthday
+    // Checks the user ID, then saves the phone settings, user ID, birthday and new photo
     @IBAction func saveButtonTapped(_ sender: Any) {
         view.endEditing(true)
         let userID = userIDTextField.text ?? ""
@@ -97,10 +100,22 @@ class SettingsViewController: UIViewController, UITextFieldDelegate, UIImagePick
         }
         EchoService.radiusMiles = distanceOptions[echoDistanceSegmentedControl.selectedSegmentIndex]
         SettingsService.saveProfile(userID: userID, birthday: birthdayDatePicker.date) { [weak self] success in
-            if success {
-                self?.showAlert(title: "Saved", message: "Your settings were saved.")
-            } else {
+            if !success {
                 self?.showAlert(title: "Couldn't save", message: "Couldn't save your User ID or birthday.")
+                return
+            }
+            // No new photo picked, so everything is saved
+            guard let photo = self?.pickedPhoto else {
+                self?.showAlert(title: "Saved", message: "Your settings were saved.")
+                return
+            }
+            UserProfileService.savePhoto(photo) { saved in
+                if saved {
+                    self?.pickedPhoto = nil
+                    self?.showAlert(title: "Saved", message: "Your settings were saved.")
+                } else {
+                    self?.showAlert(title: "Couldn't save photo", message: "Check your connection and try again.")
+                }
             }
         }
     }
@@ -114,20 +129,14 @@ class SettingsViewController: UIViewController, UITextFieldDelegate, UIImagePick
         present(picker, animated: true)
     }
 
-    // Shows the picked photo right away, then saves it to Firestore
+    // Shows the picked photo as a preview; it is saved later when Save is tapped
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
         picker.dismiss(animated: true) {
             guard let image = (info[.editedImage] ?? info[.originalImage]) as? UIImage else {
                 return
             }
-            let oldPhoto = self.profileImageView.image
+            self.pickedPhoto = image
             self.profileImageView.image = UserProfileService.circlePhoto(UserProfileService.squarePhoto(image))
-            UserProfileService.savePhoto(image) { [weak self] saved in
-                if !saved {
-                    self?.profileImageView.image = oldPhoto
-                    self?.showAlert(title: "Couldn't save photo", message: "Check your connection and try again.")
-                }
-            }
         }
     }
 
